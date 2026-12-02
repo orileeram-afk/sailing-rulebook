@@ -1,25 +1,533 @@
 <!doctype html>
 <html lang="he" dir="rtl">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>לימוד ספר החוקה · איגוד השייט</title>
-  <style>
-    :root { color-scheme: light dark; }
-    body { margin: 0; font-family: system-ui, "Segoe UI", Arial, sans-serif; line-height: 1.6;
-      background: #0b2740; color: #eaf2fa; display: grid; min-height: 100vh; place-items: center; }
-    main { max-width: 640px; padding: 32px 24px; text-align: center; }
-    h1 { font-size: 1.8rem; margin: 0 0 .4em; }
-    p { color: #b9ccdd; }
-    .tag { display: inline-block; margin-top: 18px; padding: 6px 14px; border: 1px solid #3a6ea5;
-      border-radius: 999px; font-size: .85rem; color: #9fc3e6; }
-  </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, maximum-scale=1">
+<meta name="theme-color" content="#0b2740">
+<title>לומדים חוקי שייט · איגוד השייט</title>
+<style>
+  :root{
+    --sea:#0b2740; --sea2:#123a5c; --sky:#eaf4fb; --card:#ffffff;
+    --ink:#10212e; --muted:#5b7183; --accent:#1b86d6; --accent2:#0f6fb5;
+    --good:#2a9d5c; --goodbg:#e7f7ee; --bad:#d9534f; --badbg:#fdecec;
+    --gold:#f4b73f; --line:#d7e3ec; --rowg:#f3f8fc;
+    --tap:56px;
+  }
+  *{box-sizing:border-box; -webkit-tap-highlight-color:transparent}
+  html,body{margin:0; padding:0; height:100%}
+  body{
+    font-family:"Segoe UI",system-ui,-apple-system,"Helvetica Neue",Arial,sans-serif;
+    background:linear-gradient(180deg,#eaf4fb 0%, #dcecf7 100%);
+    color:var(--ink); line-height:1.5; -webkit-font-smoothing:antialiased;
+    overscroll-behavior-y:none;
+  }
+  .app{max-width:620px; margin:0 auto; min-height:100%; display:flex; flex-direction:column}
+  header{
+    background:linear-gradient(135deg,var(--sea) 0%, var(--sea2) 100%); color:#fff;
+    padding:calc(env(safe-area-inset-top) + 10px) 14px 12px; position:sticky; top:0; z-index:20;
+    box-shadow:0 2px 10px rgba(11,39,64,.25);
+  }
+  .hrow{display:flex; align-items:center; gap:10px}
+  .back{appearance:none; border:0; background:rgba(255,255,255,.14); color:#fff; width:40px; height:40px;
+    border-radius:12px; font-size:22px; cursor:pointer; display:none; align-items:center; justify-content:center; flex:0 0 auto}
+  .back.show{display:flex}
+  .htitle{font-size:18px; font-weight:800; flex:1; min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap}
+  .sailico{font-size:22px}
+  .crumbs{font-size:12px; color:#bcd6ea; margin-top:2px; min-height:14px}
+  main{flex:1; padding:14px 14px calc(env(safe-area-inset-bottom) + 24px)}
+  h2{font-size:20px; margin:4px 0 10px}
+  .lead{color:var(--muted); margin:0 0 16px}
+  .card{background:var(--card); border:1px solid var(--line); border-radius:18px; padding:16px; margin-bottom:14px;
+    box-shadow:0 4px 14px rgba(16,33,46,.06)}
+  .btn{appearance:none; border:0; border-radius:14px; font-weight:800; font-size:16px; cursor:pointer;
+    min-height:var(--tap); padding:0 18px; display:inline-flex; align-items:center; justify-content:center; gap:8px; width:100%}
+  .btn.primary{background:var(--accent); color:#fff}
+  .btn.primary:active{background:var(--accent2)}
+  .btn.ghost{background:#eef5fb; color:var(--accent2); border:1px solid #cfe3f3}
+  .btn.gold{background:var(--gold); color:#4a3200}
+  .two{display:grid; grid-template-columns:1fr 1fr; gap:10px}
+  .hero{background:linear-gradient(135deg,#1b86d6,#0f5f9e); color:#fff; text-align:center; border:0}
+  .hero h2{color:#fff; font-size:23px; margin-bottom:6px}
+  .hero p{color:#dcefff; margin:0 0 14px}
+  .hero .wave{font-size:40px; line-height:1}
+  .mcard{display:flex; align-items:center; gap:14px; text-align:right; cursor:pointer; width:100%; border:1px solid var(--line);
+    background:var(--card); border-radius:18px; padding:14px; margin-bottom:12px; box-shadow:0 4px 12px rgba(16,33,46,.06)}
+  .mcard:active{transform:scale(.99)}
+  .mico{width:54px; height:54px; border-radius:15px; display:flex; align-items:center; justify-content:center; font-size:28px; flex:0 0 auto}
+  .mcard .mt{flex:1; min-width:0}
+  .mcard .mt b{font-size:17px; display:block}
+  .mcard .mt span{font-size:13px; color:var(--muted)}
+  .chev{color:#9db6c8; font-size:22px}
+  .mini{height:8px; background:#e8f0f6; border-radius:99px; overflow:hidden; margin-top:8px}
+  .mini>i{display:block; height:100%; background:linear-gradient(90deg,#49c47a,#2a9d5c); width:0; transition:width .5s}
+  .starline{color:var(--gold); font-size:14px; letter-spacing:2px; margin-top:4px}
+  .tabs{display:flex; gap:8px; margin-bottom:14px}
+  .stage{background:#cfe8f7; border-radius:16px; overflow:hidden; border:1px solid #b7d8ee; margin-bottom:12px}
+  .stage svg{display:block; width:100%; height:auto}
+  .tcard h3{margin:2px 0 6px; font-size:18px; display:flex; align-items:center; gap:8px; flex-wrap:wrap}
+  .ruletag{font-size:12px; font-weight:800; background:#eaf4fb; color:var(--accent2); border:1px solid #cfe3f3; border-radius:99px; padding:3px 9px}
+  .tcard p{margin:0 0 8px}
+  .tip{background:var(--goodbg); border:1px solid #bfe6cd; border-radius:12px; padding:10px 12px; font-size:14px; color:#1d6b40}
+  .pager{display:flex; align-items:center; justify-content:space-between; gap:10px; margin-top:12px}
+  .dots{display:flex; gap:6px; flex-wrap:wrap; justify-content:center; flex:1}
+  .dot{width:9px; height:9px; border-radius:99px; background:#c6d8e6}
+  .dot.on{background:var(--accent)}
+  .nav{min-height:50px; border-radius:13px; border:0; font-weight:800; font-size:15px; padding:0 16px; background:#eef5fb; color:var(--accent2); cursor:pointer; flex:0 0 auto}
+  .nav.primary{background:var(--accent); color:#fff}
+  .nav:disabled{opacity:.4}
+  .qnum{font-size:13px; color:var(--muted); font-weight:700; margin-bottom:6px}
+  .q{font-size:18px; font-weight:800; margin:0 0 12px}
+  .opts{display:flex; flex-direction:column; gap:10px}
+  .opt{min-height:var(--tap); border-radius:14px; border:2px solid var(--line); background:#fff; font-size:16px; font-weight:600;
+    text-align:right; padding:12px 14px; cursor:pointer; display:flex; align-items:center; gap:10px; line-height:1.35}
+  .opt .mk{width:26px; height:26px; border-radius:50%; border:2px solid #c3d4e1; flex:0 0 auto; display:flex; align-items:center; justify-content:center; font-size:15px; font-weight:800}
+  .opt:active{border-color:var(--accent)}
+  .opt.correct{border-color:var(--good); background:var(--goodbg)}
+  .opt.correct .mk{border-color:var(--good); background:var(--good); color:#fff}
+  .opt.wrong{border-color:var(--bad); background:var(--badbg)}
+  .opt.wrong .mk{border-color:var(--bad); background:var(--bad); color:#fff}
+  .opt.dim{opacity:.55}
+  .opt[disabled]{cursor:default}
+  .fb{margin-top:12px; border-radius:14px; padding:12px 14px; font-size:15px; display:none}
+  .fb.show{display:block}
+  .fb.ok{background:var(--goodbg); color:#1d6b40; border:1px solid #bfe6cd}
+  .fb.no{background:var(--badbg); color:#8f2f2c; border:1px solid #f1c7c5}
+  .fb b{display:block; margin-bottom:3px}
+  .result{text-align:center}
+  .bigstar{font-size:52px; line-height:1; color:var(--gold)}
+  .score{font-size:40px; font-weight:900; margin:6px 0}
+  .score small{font-size:20px; color:var(--muted); font-weight:700}
+  .prow{display:flex; align-items:center; gap:12px; padding:12px 0; border-bottom:1px solid var(--line)}
+  .prow:last-child{border-bottom:0}
+  .prow .pico{width:40px; height:40px; border-radius:12px; display:flex; align-items:center; justify-content:center; font-size:22px; flex:0 0 auto}
+  .prow .pt{flex:1; min-width:0}
+  .prow .pt b{font-size:15px}
+  .flagquiz{display:flex; flex-direction:column; align-items:center; gap:6px}
+  .flagbox{width:120px; height:84px}
+  .flagbox svg{width:100%; height:100%; border-radius:8px; border:1px solid #cdd9e3; box-shadow:0 2px 6px rgba(0,0,0,.12)}
+  .pill{display:inline-block; background:#eaf4fb; color:var(--accent2); border:1px solid #cfe3f3; border-radius:99px; padding:4px 11px; font-size:13px; font-weight:800}
+  .galleryflag{display:flex; align-items:center; gap:12px; padding:10px 0; border-bottom:1px solid var(--line)}
+  .galleryflag:last-child{border-bottom:0}
+  .galleryflag svg{width:72px; height:50px; border-radius:6px; border:1px solid #cdd9e3; flex:0 0 auto}
+  .galleryflag .gt b{display:block; font-size:15px}
+  .galleryflag .gt span{font-size:13px; color:var(--muted)}
+  .replay{appearance:none; border:0; background:rgba(255,255,255,.9); color:var(--accent2); font-weight:800; font-size:13px;
+    border-radius:99px; padding:7px 14px; cursor:pointer; position:absolute; inset-inline-end:10px; top:10px; box-shadow:0 2px 6px rgba(0,0,0,.15)}
+  .stagewrap{position:relative}
+  .confetti{position:fixed; inset:0; pointer-events:none; z-index:50; overflow:hidden}
+  .conf{position:absolute; width:10px; height:14px; top:-20px; border-radius:2px; animation:fall linear forwards}
+  @keyframes fall{to{transform:translateY(110vh) rotate(540deg)}}
+  footer{text-align:center; color:#88a1b4; font-size:12px; padding:14px}
+  .hidden{display:none!important}
+  @media (min-width:520px){ .flagbox{width:150px;height:105px} }
+</style>
 </head>
 <body>
-  <main>
-    <h1>לימוד ותרגול ספר החוקה</h1>
-    <p>איגוד השייט — אתר ללימוד ושינון חוקי השייט ותרגול שאלות.</p>
-    <span class="tag">בהקמה · שלב ראשוני</span>
-  </main>
+<div class="app">
+  <header>
+    <div class="hrow">
+      <button class="back" id="back" aria-label="חזרה">›</button>
+      <div style="flex:1;min-width:0">
+        <div class="htitle"><span class="sailico">⛵</span> <span id="htitle">לומדים חוקי שייט</span></div>
+        <div class="crumbs" id="crumbs"></div>
+      </div>
+      <button class="back show" id="progbtn" aria-label="ההתקדמות שלי" title="ההתקדמות שלי">📊</button>
+    </div>
+  </header>
+  <main id="main"></main>
+  <footer>איגוד השייט בישראל · חוקי תחרויות השייט 2025–2028 · גרסת לימוד</footer>
+</div>
+<div class="confetti" id="confetti"></div>
+
+<script>
+"use strict";
+/* ===== animations (SVG + SMIL, auto-play, mobile-safe) ===== */
+function windArrow(){
+  return '<g opacity=".7">'+
+    '<line x1="150" y1="8" x2="150" y2="40" stroke="#2d6f9e" stroke-width="3"/>'+
+    '<path d="M150,46 l-7,-10 l14,0 Z" fill="#2d6f9e"/>'+
+    '<text x="176" y="20" fill="#2d6f9e" font-size="11" text-anchor="middle" font-weight="700" dir="rtl">רוח</text>'+
+  '</g>';
+}
+function boat(fill, sailSide){
+  return '<path d="M0,-24 C7,-9 7,16 0,24 C-7,16 -7,-9 0,-24 Z" fill="'+fill+'" stroke="#0b2740" stroke-width="2"/>'+
+    '<line x1="0" y1="15" x2="0" y2="-11" stroke="#0b2740" stroke-width="2.4"/>'+
+    '<path d="M0,-11 Q'+(sailSide*15)+',3 0,15" fill="#f4f9ff" stroke="#0b2740" stroke-width="2"/>';
+}
+function label(x,y,txt,fill){ return '<text x="'+x+'" y="'+y+'" fill="'+(fill||'#0b2740')+'" font-size="12" font-weight="800" text-anchor="middle" dir="rtl">'+txt+'</text>'; }
+function svg(inner){ return '<svg viewBox="0 0 300 200" xmlns="http://www.w3.org/2000/svg"><rect width="300" height="200" fill="#cfe8f7"/>'+windArrow()+inner+'</svg>'; }
+function mover(values,dur,rot,inner,extra){
+  return '<g>'+(extra||'')+'<animateTransform attributeName="transform" type="translate" values="'+values+'" dur="'+dur+'s" repeatCount="indefinite"/><g transform="rotate('+rot+')">'+inner+'</g></g>';
+}
+const SCENES = {
+  r10(){
+    const green = mover("40,170; 120,95; 200,30","6",40, boat('#39b06a',-1));
+    const red   = mover("260,175; 190,120; 150,120; 170,165","6",-40, boat('#e7694a',1));
+    return svg(green+red+label(70,185,'ימני ✔','#1d6b40')+label(235,192,'שמאלי — שומר מרחק','#8f2f2c'));
+  },
+  r11(){
+    const lee = '<g transform="translate(120,0)">'+mover("0,175; 0,40","6",15,boat('#39b06a',-1))+'</g>';
+    const wind= '<g transform="translate(70,0)">'+mover("0,175; 0,80; 25,55","6",15,boat('#e7694a',-1))+'</g>';
+    return svg(lee+wind+label(188,100,'מתחת לרוח ✔','#1d6b40')+label(62,70,'מעל הרוח','#8f2f2c')+label(62,86,'שומר מרחק','#8f2f2c'));
+  },
+  r12(){
+    const front = '<g transform="translate(150,0)">'+mover("0,165; 0,30","6",0,boat('#39b06a',-1))+'</g>';
+    const back  = '<g transform="translate(150,0)">'+mover("0,250; 0,95","6",0,boat('#e7694a',-1))+'</g>';
+    return svg(front+back+label(215,70,'מלפנים ✔','#1d6b40')+label(205,155,'מאחור — שומר מרחק','#8f2f2c'));
+  },
+  r13(){
+    const tack = '<g transform="translate(150,105)"><g><animateTransform attributeName="transform" type="rotate" values="40;0;-40;-40" dur="5s" repeatCount="indefinite"/>'+boat('#e7694a',-1)+'</g></g>';
+    const other= '<g transform="translate(70,0)">'+mover("0,175; 0,40","5",15,boat('#39b06a',-1))+'</g>';
+    return svg(other+tack+label(150,150,'מסתובבת מול הרוח','#8f2f2c')+label(150,165,'שומרת מרחק','#8f2f2c')+label(62,60,'ישרה ✔','#1d6b40'));
+  },
+  r14(){
+    const a='<g transform="translate(60,0)">'+mover("0,100; 95,100","4",90,boat('#2a7fc0',0))+'</g>';
+    const b='<g transform="translate(0,60)">'+mover("150,0; 150,70; 175,40","4",180,boat('#2a7fc0',0))+'</g>';
+    return svg(a+b+'<text x="150" y="110" font-size="24" text-anchor="middle">🚫</text>'+label(150,182,'תמיד מונעים התנגשות!','#8f2f2c'));
+  },
+  r18(){
+    const mark='<text x="210" y="80" font-size="20" text-anchor="middle">🚩</text>';
+    const inner='<g>'+mover("150,175; 175,110; 220,95; 250,120","6",0,boat('#39b06a',-1))+'</g>';
+    const outer='<g>'+mover("95,180; 125,120; 185,100; 235,135","6",0,boat('#2a7fc0',-1))+'</g>';
+    return svg(mark+inner+outer+label(150,195,'הפנימית מקבלת מקום בסימון','#1d6b40'));
+  },
+  flagsIntro(){
+    return '<svg viewBox="0 0 300 200" xmlns="http://www.w3.org/2000/svg"><rect width="300" height="200" fill="#cfe8f7"/>'+
+      '<line x1="150" y1="30" x2="150" y2="185" stroke="#5b4636" stroke-width="6"/>'+
+      '<g><animateTransform attributeName="transform" type="translate" values="0,0; 0,-120; 0,-120" dur="4s" repeatCount="indefinite"/>'+
+        '<rect x="150" y="150" width="60" height="34" fill="#1b86d6"/><rect x="170" y="158" width="20" height="18" fill="#fff"/></g>'+
+      '<circle cx="152" cy="30" r="6" fill="#c7a24a"/>'+
+      '<text x="150" y="20" font-size="12" text-anchor="middle" font-weight="800" fill="#0b2740" dir="rtl">ועדת התחרות מניפה דגלים</text></svg>';
+  }
+};
+/* ===== flag graphics ===== */
+function flagSVG(key){
+  const w=120,h=84, box=(x,y,wd,ht,c)=>'<rect x="'+x+'" y="'+y+'" width="'+wd+'" height="'+ht+'" fill="'+c+'"/>';
+  const F=inner=>'<svg viewBox="0 0 '+w+' '+h+'" xmlns="http://www.w3.org/2000/svg">'+inner+'</svg>';
+  switch(key){
+    case 'P': return F(box(0,0,w,h,'#1b4fd6')+box(w*0.3,h*0.28,w*0.4,h*0.44,'#fff'));
+    case 'I': return F(box(0,0,w,h,'#f4c20d')+'<circle cx="'+(w/2)+'" cy="'+(h/2)+'" r="20" fill="#111"/>');
+    case 'Z': return F('<polygon points="0,0 '+(w/2)+','+(h/2)+' '+w+',0" fill="#f4c20d"/><polygon points="'+w+',0 '+(w/2)+','+(h/2)+' '+w+','+h+'" fill="#1b4fd6"/><polygon points="'+w+','+h+' '+(w/2)+','+(h/2)+' 0,'+h+'" fill="#d12c2c"/><polygon points="0,'+h+' '+(w/2)+','+(h/2)+' 0,0" fill="#111"/>');
+    case 'U': return F(box(0,0,w/2,h/2,'#d12c2c')+box(w/2,0,w/2,h/2,'#fff')+box(0,h/2,w/2,h/2,'#fff')+box(w/2,h/2,w/2,h/2,'#d12c2c'));
+    case 'black': return F(box(0,0,w,h,'#111'));
+    case 'S': return F(box(0,0,w,h,'#fff')+box(w*0.28,h*0.26,w*0.44,h*0.48,'#1b4fd6')+'<rect x="2" y="2" width="'+(w-4)+'" height="'+(h-4)+'" fill="none" stroke="#bcd" stroke-width="2"/>');
+    case 'X': return F(box(0,0,w,h,'#fff')+box(0,h*0.4,w,h*0.2,'#1b4fd6')+box(w*0.4,0,w*0.2,h,'#1b4fd6'));
+    case 'AP': return F(box(0,0,w,h,'#fff')+box(0,0,w*0.25,h,'#d12c2c')+box(w*0.5,0,w*0.25,h,'#d12c2c'));
+    case 'N': {let s='';const n=6,cw=w/n,ch=h/4;for(let r=0;r<4;r++)for(let c=0;c<n;c++){if((r+c)%2===0)s+=box(c*cw,r*ch,cw,ch,'#1b4fd6');}return F(box(0,0,w,h,'#fff')+s);}
+    case 'sub1': return F('<polygon points="0,0 '+w+','+(h/2)+' 0,'+h+'" fill="#f4c20d"/><polygon points="'+(w*0.33)+','+(h*0.23)+' '+(w*0.75)+','+(h/2)+' '+(w*0.33)+','+(h*0.77)+'" fill="#1b4fd6"/>');
+    case 'C': return F(box(0,0,w,h*0.2,'#1b4fd6')+box(0,h*0.2,w,h*0.2,'#fff')+box(0,h*0.4,w,h*0.2,'#d12c2c')+box(0,h*0.6,w,h*0.2,'#fff')+box(0,h*0.8,w,h*0.2,'#1b4fd6'));
+    case 'orange': return F(box(0,0,w,h,'#f08a1d'));
+    case 'blue': return F(box(0,0,w,h,'#1b4fd6'));
+    case 'Y': {let s='';for(let i=0;i<7;i++)s+=box(i*(w/7),0,w/7,h,i%2?'#d12c2c':'#f4c20d');return F(s);}
+    default: return F(box(0,0,w,h,'#ccc'));
+  }
+}
+/* ===== content ===== */
+const MODULES = [
+  {
+    id:'intro', title:'מה זה "זכות דרך"?', icon:'🧭', color:'#e9f3fb',
+    blurb:'הבסיס: מי צריך לפנות למי כשסירות נפגשות',
+    theory:[
+      {rule:'הבסיס', title:'כשסירות נפגשות', scene:'r14',
+       text:['בשייט תחרותי הרבה סירות שטות קרוב אחת לשנייה. לכן יש חוקים ברורים: לכל מפגש יש סירה אחת שהיא <b>בעלת זכות דרך</b>, והסירה השנייה חייבת <b>לשמור מרחק</b> ולפנות לה.',
+             'שמירת מרחק פירושה שהסירה השנייה נותנת לבעלת זכות הדרך לשוט בלי שהיא תצטרך לפנות או לעצור.'],
+       tip:'חוק הזהב: גם לבעלת זכות הדרך אסור להתנגש! תמיד מונעים מגע.'},
+      {rule:'רוח', title:'מאיפה באה הרוח?', scene:'flagsIntro',
+       text:['כדי להבין את החוקים צריך לדעת מאיפה נושבת הרוח. <b>"מפנה"</b> הוא הצד שממנו הרוח פוגעת בסירה.',
+             '<b>מפנה ימני</b> = הרוח באה מצד ימין של השייט. <b>מפנה שמאלי</b> = הרוח באה מצד שמאל.'],
+       tip:'אם המפרש שלך נמצא בצד שמאל — אתה במפנה ימני (הרוח דוחפת מימין).'}
+    ],
+    quiz:[
+      {q:'במפגש בין שתי סירות, כמה סירות הן "בעלות זכות דרך"?', opts:['אף אחת','סירה אחת','שתיהן'], a:1, ex:'תמיד יש אחת בעלת זכות דרך, והשנייה שומרת מרחק.'},
+      {q:'מה הסירה שאינה בעלת זכות דרך חייבת לעשות?', opts:['להאיץ קדימה','לשמור מרחק ולפנות','לעצור במקום'], a:1, ex:'היא שומרת מרחק ונותנת לסירה השנייה לשוט בחופשיות.'},
+      {q:'האם מותר לבעלת זכות הדרך להתנגש בכוונה?', opts:['כן, היא צודקת','לא, תמיד מונעים מגע','רק אם נוסעים לאט'], a:1, ex:'חוק 14: במידת האפשר חייבים למנוע מגע — גם בעלת זכות הדרך.'},
+      {q:'מה זה "מפנה ימני"?', opts:['הרוח באה מימין','שטים לכיוון ימין','המפרש בצד ימין'], a:0, ex:'מפנה נקבע לפי הצד שממנו באה הרוח.'}
+    ]
+  },
+  {
+    id:'partA', title:'פרק A — זכות דרך', icon:'🟢', color:'#e7f7ee',
+    blurb:'חוקים 10–13: מי בעל זכות הדרך',
+    theory:[
+      {rule:'חוק 10', title:'מפנים מנוגדים', scene:'r10',
+       text:['כששתי סירות במפנים <b>מנוגדים</b> (לאחת הרוח מימין ולשנייה משמאל), הסירה במפנה <b>שמאלי</b> שומרת מרחק מהסירה במפנה <b>ימני</b>.',
+             'כלומר: <b>מפנה ימני = זכות דרך</b>. הסירה הירוקה (ימני) ממשיכה, האדומה (שמאלי) פונה מאחוריה.'],
+       tip:'זוכרים: ימני מנצח. "סטארבורד!" הקריאה שאומרים כדי להזכיר שאתם במפנה ימני.'},
+      {rule:'חוק 11', title:'מפנה זהה, בחיפוי', scene:'r11',
+       text:['כששתי סירות באותו מפנה ו<b>בחיפוי</b> (אחת ליד השנייה), הסירה שנמצאת <b>מעל הרוח</b> שומרת מרחק מהסירה ש<b>מתחת לרוח</b>.',
+             '"בחיפוי" = כשחלק מהסירה האחת נמצא לצד הסירה השנייה (לא אחת לגמרי מאחורי השנייה).'],
+       tip:'מתחת לרוח = קרוב יותר לכיוון שהרוח נושבת אליו. היא בעלת זכות הדרך.'},
+      {rule:'חוק 12', title:'מפנה זהה, לא בחיפוי', scene:'r12',
+       text:['כששתי סירות באותו מפנה ו<b>אינן בחיפוי</b> (אחת מאחורי השנייה), הסירה ש<b>מאחור</b> שומרת מרחק מהסירה ש<b>מלפנים</b>.',
+             'הסירה שמאחור רואה את כל הסירה שלפניה — ועליה לשמור מרחק ולא לנגוח בה.'],
+       tip:'פשוט: מי שמאחור שומר מרחק — בדיוק כמו במכוניות בכביש.'},
+      {rule:'חוק 13', title:'בזמן סיבוב מול הרוח', scene:'r13',
+       text:['כשסירה מסתובבת ו<b>עוברת דרך הרוח</b> (עושה "מהפך"), היא שומרת מרחק מכל הסירות האחרות — עד שהיא מסיימת את הסיבוב ושטה ישר.',
+             'בזמן הסיבוב חוקים 10, 11, 12 לא חלים — הסירה המסתובבת תמיד שומרת מרחק.'],
+       tip:'מסתובבים? זו האחריות שלכם לא להפריע לאף אחד.'}
+    ],
+    quiz:[
+      {q:'סירה במפנה שמאלי פוגשת סירה במפנה ימני. מי שומרת מרחק?', opts:['השמאלית','הימנית','אף אחת'], a:0, ex:'חוק 10: השמאלית שומרת מרחק. ימני = זכות דרך.'},
+      {q:'שתי סירות באותו מפנה ובחיפוי. מי בעלת זכות הדרך?', opts:['זו שמעל הרוח','זו שמתחת לרוח','זו שמאחור'], a:1, ex:'חוק 11: זו שמתחת לרוח. שמעל הרוח שומרת מרחק.'},
+      {q:'סירה אחת בדיוק מאחורי השנייה, אותו מפנה. מי שומרת מרחק?', opts:['זו שמלפנים','זו שמאחור','שתיהן'], a:1, ex:'חוק 12: הסירה שמאחור שומרת מרחק.'},
+      {q:'סירה עושה מהפך ועוברת דרך הרוח. מה היא צריכה לעשות?', opts:['יש לה זכות דרך','לשמור מרחק מכולם','לעצור'], a:1, ex:'חוק 13: סירה בזמן סיבוב שומרת מרחק מכולם.'},
+      {q:'"מפנה ימני" נותן לסירה…', opts:['חובה לפנות','זכות דרך','לשוט לאט'], a:1, ex:'ימני = זכות דרך מול מפנה שמאלי.'}
+    ]
+  },
+  {
+    id:'partB', title:'פרק B — הגבלות כלליות', icon:'🟡', color:'#fef6e3',
+    blurb:'חוקים 14–17: הכללים גם לבעלת זכות הדרך',
+    theory:[
+      {rule:'חוק 14', title:'מניעת מגע', scene:'r14',
+       text:['כל סירה, במידת האפשר, חייבת <b>למנוע מגע</b> עם סירה אחרת. זה חל גם על בעלת זכות הדרך!',
+             'בעלת זכות הדרך לא חייבת לפנות מוקדם — אבל ברגע שברור שהסירה השנייה לא שומרת מרחק, עליה לעשות הכול כדי למנוע התנגשות.'],
+       tip:'צדק לא שווה התנגשות. בטיחות תמיד קודמת.'},
+      {rule:'חוק 15', title:'רכישת זכות דרך', scene:'r11',
+       text:['כשסירה <b>הופכת לבעלת זכות דרך</b> (למשל אחרי שהיא נכנסת לחיפוי), היא צריכה לתת לסירה השנייה <b>מקום להתחיל לשמור מרחק</b>.',
+             'אי אפשר "לתפוס" זכות דרך פתאום ולצפות שהשנייה תיעלם מיד.'],
+       tip:'קיבלת זכות דרך? תן לשני רגע להתארגן ולפנות.'},
+      {rule:'חוק 16', title:'שינוי כיוון הפלגה', scene:'r10',
+       text:['כשבעלת זכות הדרך <b>משנה כיוון</b>, עליה לתת לסירה השנייה <b>מקום לשמור מרחק</b>.',
+             'אסור לשנות כיוון בפתאומיות כך שהסירה השנייה לא תספיק לפנות בזמן.'],
+       tip:'משנים כיוון בהדרגה ובהוגנות.'},
+      {rule:'חוק 17', title:'כיוון הפלגה נכון', scene:'r12',
+       text:['סירה שנכנסה לחיפוי <b>מתחת לרוח</b> ובסמוך לסירה אחרת (בתוך שני אורכי גוף), <b>לא תפליג גבוה</b> מכיוון ההפלגה הנכון שלה.',
+             'כלומר: אסור "לדחוף" את הסירה שמעל הרוח כלפי מעלה יותר מהנדרש.'],
+       tip:'חוק הוגנות: לא מנצלים חיפוי כדי לדחוק את החבר.'}
+    ],
+    quiz:[
+      {q:'האם גם בעלת זכות הדרך חייבת למנוע מגע?', opts:['כן, במידת האפשר','לא, היא צודקת','רק בלילה'], a:0, ex:'חוק 14: כולם מונעים מגע במידת האפשר.'},
+      {q:'סירה הופכת לבעלת זכות דרך. מה עליה לתת לשנייה?', opts:['מקום להתחיל לשמור מרחק','כלום','להאיץ'], a:0, ex:'חוק 15: צריך לתת לשנייה מקום לשמור מרחק.'},
+      {q:'בעלת זכות הדרך רוצה לשנות כיוון. מה עליה לעשות?', opts:['לשנות בפתאומיות','לתת מקום לשמור מרחק','לעצור'], a:1, ex:'חוק 16: נותנים לשנייה מקום לשמור מרחק.'},
+      {q:'מה אסור לסירה שנכנסה לחיפוי מתחת לרוח קרוב לשנייה?', opts:['לשוט ישר','להפליג גבוה מהכיוון הנכון','לפנות'], a:1, ex:'חוק 17: אסור להפליג גבוה מכיוון ההפלגה הנכון.'}
+    ]
+  },
+  {
+    id:'partC', title:'פרק C — סימונים ומכשולים', icon:'🚩', color:'#f3eefb',
+    blurb:'חוקים 18–20: מקום ליד הסימונים',
+    theory:[
+      {rule:'חוק 18', title:'מקום בסימון', scene:'r18',
+       text:['כששתי סירות מגיעות ל<b>סימון</b> (מצוף שצריך להקיף) מאותו צד, ולפחות אחת נמצאת ב<b>אזור</b> (3 אורכי גוף מהסימון), הסירה ה<b>חיצונית</b> נותנת לסירה ה<b>פנימית</b> <b>מקום בסימון</b>.',
+             '"מקום בסימון" = מספיק מקום כדי להקיף את המצוף בצורה טובה ובלי לפגוע בו.'],
+       tip:'נכנסתם לאזור הסימון בחיפוי פנימי? מגיע לכם מקום להקיף.'},
+      {rule:'חוק 19', title:'מקום לעבור מכשול', scene:'r18',
+       text:['ליד <b>מכשול</b> (למשל חוף, סירה אחרת, או עצם במים), הסירה החיצונית נותנת לסירה הפנימית <b>מקום לעבור</b> בין שתיהן למכשול.',
+             'הכול כדי שכל הסירות יעברו את המכשול בבטחה.'],
+       tip:'מכשול = משהו שאסור לשוט לתוכו. עוברים אותו יחד ובבטחה.'},
+      {rule:'חוק 20', title:'מקום לסיבוב ליד מכשול', scene:'r13',
+       text:['סירה שצריכה להסתובב כדי להימנע ממכשול יכולה <b>לקרוא בקול</b>: "מקום לסיבוב!" (Room to tack). הסירה הסמוכה חייבת להיענות — להסתובב גם היא או לענות "את תסתובבי".',
+             'קוראים בקול כדי שכולם ישמעו ויגיבו בזמן.'],
+       tip:'קריאה ברורה בקול = בטיחות. תמיד נענים לקריאה "מקום לסיבוב".'}
+    ],
+    quiz:[
+      {q:'באזור הסימון, מי נותנת מקום בסימון?', opts:['הפנימית לחיצונית','החיצונית לפנימית','אף אחת'], a:1, ex:'חוק 18: החיצונית נותנת לפנימית מקום בסימון.'},
+      {q:'מה זה "אזור" הסימון?', opts:['3 אורכי גוף מהסימון','כל הים','ליד החוף'], a:0, ex:'האזור = מרחק של 3 אורכי גוף מהסימון.'},
+      {q:'מה קוראים בקול כשצריך מקום להסתובב ליד מכשול?', opts:['"זוזו!"','"מקום לסיבוב!"','"עצור!"'], a:1, ex:'חוק 20: קוראים "מקום לסיבוב" (Room to tack).'},
+      {q:'ליד מכשול, מה נותנת החיצונית לפנימית?', opts:['מקום לעבור בבטחה','כלום','דגל'], a:0, ex:'חוק 19: נותנים מקום לעבור את המכשול בבטחה.'}
+    ]
+  },
+  {
+    id:'flags', title:'דגלים ואותות', icon:'🚩', color:'#eaf4fb', isFlags:true,
+    blurb:'הדגלים שוועדת התחרות מניפה',
+    gallery:[
+      {k:'P', name:'דגל P (אות היכון)', d:'דקה אחת לפני הזינוק — להתכונן!'},
+      {k:'I', name:'דגל I', d:'חוק דגל I: אם עברת את הקו בדקה האחרונה — חזרי והקיפי את הקצה.'},
+      {k:'Z', name:'דגל Z', d:'חוק דגל Z: אסור להיות במשולש הזינוק בדקה האחרונה (עונש 20%).'},
+      {k:'U', name:'דגל U', d:'אסור להיות בצד המסלול של הקו בדקה האחרונה — אחרת פסילה.'},
+      {k:'black', name:'דגל שחור', d:'כמו U אבל מחמיר: פסילה שלא נזרקת.'},
+      {k:'X', name:'דגל X (החזרה בודדת)', d:'סירה אחת או יותר זינקה מוקדם — חזרי והזניקי כמו שצריך.'},
+      {k:'sub1', name:'מחליף ראשון', d:'החזרה כללית — כולם חוזרים, מזניקים את כל התחרות מחדש.'},
+      {k:'AP', name:'דגל AP (דחייה)', d:'הזינוק נדחה. מחכים — אות ההתראה יינתן אחר כך.'},
+      {k:'N', name:'דגל N (ביטול)', d:'התחרות בוטלה. חוזרים לאזור הזינוק.'},
+      {k:'S', name:'דגל S', d:'המסלול קוצר — מסיימים מוקדם יותר.'},
+      {k:'C', name:'דגל C', d:'מיקום הסימן הבא שונה.'},
+      {k:'Y', name:'דגל Y', d:'חובה ללבוש חגורת ציפה (אמצעי ציפה אישי).'},
+      {k:'orange', name:'דגל כתום', d:'הסירה שמניפה אותו היא אחד מקצות קו הזינוק.'},
+      {k:'blue', name:'דגל כחול', d:'הסירה שמניפה אותו היא אחד מקצות קו הגמר.'}
+    ],
+    quiz:[
+      {q:'איזה דגל מופיע דקה לפני הזינוק ואומר "להתכונן"?', opts:['P','N','S'], a:0, ex:'דגל P הוא אות ההיכון — דקה לפני הזינוק.', flag:'P'},
+      {q:'מה המשמעות של דגל AP?', opts:['התחרות בוטלה','הזינוק נדחה','המסלול קוצר'], a:1, ex:'דגל AP = דחייה. מחכים לזינוק.', flag:'AP'},
+      {q:'מה אומר דגל N?', opts:['התחרות בוטלה','להתכונן','חובת חגורת ציפה'], a:0, ex:'דגל N = ביטול התחרות. חוזרים לאזור הזינוק.', flag:'N'},
+      {q:'איזה דגל אומר "חובה ללבוש חגורת ציפה"?', opts:['דגל Y','דגל S','דגל X'], a:0, ex:'דגל Y = חובה ללבוש אמצעי ציפה אישי.', flag:'Y'},
+      {q:'מה אומר דגל X?', opts:['המסלול קוצר','סירה זינקה מוקדם — החזרה','הזינוק נדחה'], a:1, ex:'דגל X = החזרה בודדת. מי שזינקה מוקדם חוזרת.', flag:'X'},
+      {q:'איזה דגל אומר "המסלול קוצר"?', opts:['דגל S','דגל P','דגל N'], a:0, ex:'דגל S = קיצור המסלול.', flag:'S'}
+    ]
+  }
+];
+
+/* ===== progress storage ===== */
+const KEY='sailrules_progress_v1';
+function loadProg(){ try{return JSON.parse(localStorage.getItem(KEY))||{};}catch(e){return {};} }
+function saveProg(p){ try{localStorage.setItem(KEY,JSON.stringify(p));}catch(e){} }
+function setQuizResult(id,correct,total){
+  const p=loadProg(); const prev=p[id]||{};
+  if(!prev.best || correct>prev.best){ prev.best=correct; }
+  prev.total=total; prev.lastCorrect=correct; prev.done=true;
+  p[id]=prev; saveProg(p);
+}
+function moduleStars(id,total){
+  const p=loadProg()[id]; if(!p||!p.done) return 0;
+  const r=(p.best||0)/total;
+  return r>=0.9?3 : r>=0.6?2 : 1;
+}
+
+/* ===== router / render ===== */
+const main=document.getElementById('main');
+const backBtn=document.getElementById('back');
+const crumbs=document.getElementById('crumbs');
+const htitle=document.getElementById('htitle');
+let view={name:'home'};
+
+backBtn.onclick=()=>{
+  if(view.name==='home'||view.name==='progress'){ go({name:'home'}); return; }
+  if(view.name==='module'){ go({name:'home'}); return; }
+  if(view.name==='theory'||view.name==='quiz'){ go({name:'module', id:view.id}); return; }
+  go({name:'home'});
+};
+document.getElementById('progbtn').onclick=()=>go({name:'progress'});
+function go(v){ view=v; window.scrollTo(0,0); render(); }
+
+function render(){
+  backBtn.classList.toggle('show', view.name!=='home');
+  if(view.name==='home') return renderHome();
+  if(view.name==='progress') return renderProgress();
+  if(view.name==='module') return renderModule(view.id);
+  if(view.name==='theory') return renderTheory(view.id);
+  if(view.name==='quiz') return renderQuiz(view.id);
+}
+
+function renderHome(){
+  htitle.textContent='לומדים חוקי שייט'; crumbs.textContent='איגוד השייט · לילדים';
+  let h='<section class="card hero"><div class="wave">⛵🌊</div><h2>לומדים חוקי שייט בכיף!</h2>'+
+    '<p>בחרו נושא, צפו בהנפשות, ותרגלו עם שאלות. כל כוכב שתאספו יישמר.</p></section><h2>הנושאים</h2>';
+  MODULES.forEach(m=>{
+    const total=(m.quiz||[]).length;
+    const p=loadProg()[m.id];
+    const pct= p&&p.done ? Math.round(((p.best||0)/total)*100) : 0;
+    const stars=moduleStars(m.id,total);
+    h+='<button class="mcard" data-mod="'+m.id+'"><div class="mico" style="background:'+m.color+'">'+m.icon+'</div>'+
+      '<div class="mt"><b>'+m.title+'</b><span>'+m.blurb+'</span><div class="mini"><i style="width:'+pct+'%"></i></div>'+
+      '<div class="starline">'+'★'.repeat(stars)+'☆'.repeat(3-stars)+'</div></div><div class="chev">‹</div></button>';
+  });
+  main.innerHTML=h;
+  main.querySelectorAll('[data-mod]').forEach(b=>b.onclick=()=>go({name:'module', id:b.dataset.mod}));
+}
+
+function renderProgress(){
+  htitle.textContent='ההתקדמות שלי'; crumbs.textContent='';
+  const prog=loadProg();
+  let totalStars=0; const maxStars=MODULES.length*3; let rows='';
+  MODULES.forEach(m=>{
+    const total=(m.quiz||[]).length; const p=prog[m.id];
+    const stars=moduleStars(m.id,total); totalStars+=stars;
+    const best=p&&p.done? (p.best||0):0;
+    rows+='<div class="prow"><div class="pico" style="background:'+m.color+'">'+m.icon+'</div>'+
+      '<div class="pt"><b>'+m.title+'</b><div style="font-size:13px;color:var(--muted)">'+
+      (p&&p.done? best+' / '+total+' תשובות נכונות':'עדיין לא תרגלת')+'</div></div>'+
+      '<div class="starline" style="font-size:16px">'+'★'.repeat(stars)+'☆'.repeat(3-stars)+'</div></div>';
+  });
+  main.innerHTML='<section class="card result"><div class="bigstar">🏆</div><div class="score">'+totalStars+
+    '<small> / '+maxStars+' ★</small></div><div class="lead" style="margin:0">סך הכוכבים שאספת</div></section>'+
+    '<section class="card">'+rows+'</section>'+
+    '<button class="btn ghost" id="reset">איפוס כל ההתקדמות</button>';
+  document.getElementById('reset').onclick=()=>{ if(confirm('לאפס את כל ההתקדמות והכוכבים?')){ localStorage.removeItem(KEY); renderProgress(); } };
+}
+
+function renderModule(id){
+  const m=MODULES.find(x=>x.id===id);
+  htitle.textContent=m.title; crumbs.textContent=m.blurb;
+  const total=(m.quiz||[]).length; const p=loadProg()[m.id];
+  const best=p&&p.done?(p.best||0):null;
+  main.innerHTML='<section class="card" style="text-align:center"><div class="mico" style="margin:0 auto 8px;width:64px;height:64px;font-size:34px;background:'+m.color+'">'+m.icon+'</div>'+
+    '<h2 style="margin-bottom:4px">'+m.title+'</h2><p class="lead">'+m.blurb+'</p>'+
+    (best!=null?'<div class="pill">התוצאה הכי טובה שלך: '+best+'/'+total+'</div>':'')+'</section>'+
+    '<div class="two"><button class="btn primary" id="btheory">📖 ללמוד</button><button class="btn gold" id="bquiz">✏️ לתרגל</button></div>';
+  document.getElementById('btheory').onclick=()=>go({name:'theory', id, i:0});
+  document.getElementById('bquiz').onclick=()=>go({name:'quiz', id});
+}
+
+function renderTheory(id){
+  const m=MODULES.find(x=>x.id===id);
+  if(m.isFlags) return renderFlagGallery(m);
+  htitle.textContent=m.title; crumbs.textContent='לימוד';
+  const i=Math.max(0,Math.min(view.i||0,(m.theory.length-1))); view.i=i;
+  const t=m.theory[i]; const sceneFn=SCENES[t.scene]||SCENES.r14;
+  let dots=''; m.theory.forEach((_,k)=>dots+='<span class="dot '+(k===i?'on':'')+'"></span>');
+  main.innerHTML='<div class="stagewrap"><div class="stage" id="stage">'+sceneFn()+'</div><button class="replay" id="replay">▶ שוב</button></div>'+
+    '<section class="card tcard"><h3><span class="ruletag">'+t.rule+'</span> '+t.title+'</h3>'+
+    t.text.map(p=>'<p>'+p+'</p>').join('')+ (t.tip?'<div class="tip">💡 '+t.tip+'</div>':'')+'</section>'+
+    '<div class="pager"><button class="nav" id="prev" '+(i===0?'disabled':'')+'>הקודם</button><div class="dots">'+dots+'</div>'+
+    (i<m.theory.length-1 ? '<button class="nav primary" id="next">הבא ›</button>' : '<button class="nav primary" id="toquiz">לתרגול ✏️</button>')+'</div>';
+  document.getElementById('replay').onclick=()=>{ document.getElementById('stage').innerHTML=sceneFn(); };
+  const prev=document.getElementById('prev'); if(prev) prev.onclick=()=>go({name:'theory',id,i:i-1});
+  const next=document.getElementById('next'); if(next) next.onclick=()=>go({name:'theory',id,i:i+1});
+  const tq=document.getElementById('toquiz'); if(tq) tq.onclick=()=>go({name:'quiz',id});
+}
+
+function renderFlagGallery(m){
+  htitle.textContent=m.title; crumbs.textContent='לימוד הדגלים';
+  let rows='';
+  m.gallery.forEach(f=>{ rows+='<div class="galleryflag">'+flagSVG(f.k)+'<div class="gt"><b>'+f.name+'</b><span>'+f.d+'</span></div></div>'; });
+  main.innerHTML='<div class="stagewrap"><div class="stage">'+SCENES.flagsIntro()+'</div></div>'+
+    '<p class="lead" style="margin-top:12px">ועדת התחרות "מדברת" עם השייטים דרך דגלים. הנה הדגלים החשובים:</p>'+
+    '<section class="card">'+rows+'</section><button class="btn gold" id="bquiz">✏️ לתרגל את הדגלים</button>';
+  document.getElementById('bquiz').onclick=()=>go({name:'quiz',id:m.id});
+}
+
+function renderQuiz(id){
+  const m=MODULES.find(x=>x.id===id);
+  htitle.textContent=m.title; crumbs.textContent='תרגול';
+  const state={i:0, correct:0, total:m.quiz.length};
+  showQuestion(m,state);
+}
+function showQuestion(m,s){
+  const q=m.quiz[s.i]; const letters=['א','ב','ג','ד']; let opts='';
+  q.opts.forEach((o,k)=>{ opts+='<button class="opt" data-k="'+k+'"><span class="mk">'+letters[k]+'</span><span>'+o+'</span></button>'; });
+  main.innerHTML='<div class="qnum">שאלה '+(s.i+1)+' מתוך '+s.total+' · ✔ '+s.correct+'</div>'+
+    (q.flag?'<div class="flagquiz"><div class="flagbox">'+flagSVG(q.flag)+'</div></div>':'')+
+    '<h2 class="q" style="margin-top:'+(q.flag?'12px':'0')+'">'+q.q+'</h2><div class="opts" id="opts">'+opts+'</div>'+
+    '<div class="fb" id="fb"></div><div class="pager" style="margin-top:14px"><span style="flex:1"></span>'+
+    '<button class="nav primary hidden" id="next">'+(s.i<s.total-1?'השאלה הבאה ›':'לסיכום 🏁')+'</button></div>';
+  const optsEl=main.querySelectorAll('.opt'); const fb=document.getElementById('fb'); const next=document.getElementById('next');
+  let answered=false;
+  optsEl.forEach(btn=>btn.onclick=()=>{
+    if(answered) return; answered=true; const k=+btn.dataset.k;
+    optsEl.forEach(b=>{ b.setAttribute('disabled',''); const bk=+b.dataset.k;
+      if(bk===q.a) b.classList.add('correct'); else if(bk===k) b.classList.add('wrong'); else b.classList.add('dim'); });
+    const ok=k===q.a; if(ok) s.correct++;
+    fb.className='fb show '+(ok?'ok':'no');
+    fb.innerHTML='<b>'+(ok?'כל הכבוד! 🎉':'כמעט! ננסה לזכור:')+'</b>'+q.ex;
+    next.classList.remove('hidden');
+    if(navigator.vibrate){ try{navigator.vibrate(ok?30:[20,40,20]);}catch(e){} }
+  });
+  next.onclick=()=>{ if(s.i<s.total-1){ s.i++; window.scrollTo(0,0); showQuestion(m,s); } else showResult(m,s); };
+}
+function showResult(m,s){
+  setQuizResult(m.id,s.correct,s.total);
+  const r=s.correct/s.total; const stars= r>=0.9?3 : r>=0.6?2 : 1;
+  const msg= r>=0.9?'מדהים! אלוף/ת חוקים! 🏆' : r>=0.6?'יפה מאוד! עוד קצת ותהיה/י מושלם/ת 👍' : 'כל התחלה טובה — נסו שוב ותשתפרו! 💪';
+  if(r>=0.6) confetti();
+  htitle.textContent=m.title; crumbs.textContent='סיכום';
+  main.innerHTML='<section class="card result"><div class="bigstar">'+'★'.repeat(stars)+'☆'.repeat(3-stars)+'</div>'+
+    '<div class="score">'+s.correct+'<small> / '+s.total+'</small></div><p class="lead" style="margin:4px 0 0">'+msg+'</p></section>'+
+    '<div class="two"><button class="btn ghost" id="again">נסו שוב 🔁</button><button class="btn primary" id="home">נושא אחר</button></div>'+
+    '<button class="btn gold" id="prog" style="margin-top:12px">📊 ההתקדמות שלי</button>';
+  document.getElementById('again').onclick=()=>go({name:'quiz',id:m.id});
+  document.getElementById('home').onclick=()=>go({name:'home'});
+  document.getElementById('prog').onclick=()=>go({name:'progress'});
+}
+
+function confetti(){
+  const c=document.getElementById('confetti'); const colors=['#f4b73f','#1b86d6','#39b06a','#e7694a','#9b5de5'];
+  for(let i=0;i<40;i++){
+    const d=document.createElement('div'); d.className='conf';
+    d.style.left=Math.random()*100+'vw'; d.style.background=colors[i%colors.length];
+    d.style.animationDuration=(1.6+Math.random()*1.4)+'s'; d.style.animationDelay=(Math.random()*0.5)+'s';
+    c.appendChild(d); setTimeout(()=>d.remove(),3400);
+  }
+}
+
+render();
+</script>
 </body>
 </html>
