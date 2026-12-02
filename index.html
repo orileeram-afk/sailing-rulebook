@@ -179,6 +179,21 @@ function craftRig(){ return CRAFT==='surf'?surfRig():dinghyRig(); }
 function boatEl(id,color){ return '<g id="'+id+'">'+WAKE+craftHull(color)+'<g class="rig">'+craftRig()+'</g></g>'; }
 function placeBoat(x,y,deg,sail,color){
   return '<g transform="translate('+x+','+y+') rotate('+deg+')">'+WAKE+craftHull(color)+'<g transform="scale('+sail+',1)">'+craftRig()+'</g></g>'; }
+// extra Olympic-class illustrations (schematic)
+function skiff49(x,y,deg,c){ return '<g transform="translate('+x+','+y+') rotate('+deg+')">'+WAKE+
+  '<path d="M0,-30 C5,-16 6,10 4,22 Q4,27 0,28 Q-4,27 -4,22 C-6,10 -5,-16 0,-30 Z" fill="'+c+'" stroke="#10303f" stroke-width="1.7"/>'+
+  '<line x1="-9" y1="7" x2="9" y2="7" stroke="#10303f" stroke-width="1.5"/>'+
+  '<g transform="scale(-1,1)"><path d="M0,-13 Q17,6 3,19 Q8,2 0,-13 Z" fill="#fbfdff" stroke="#33485a" stroke-width="1.2"/>'+
+  '<path d="M0,-27 Q12,-18 2,-11 Q7,-18 0,-27 Z" fill="#eef5fb" stroke="#33485a" stroke-width="1"/>'+
+  '<circle cx="0" cy="-13" r="1.8" fill="#2c3e4c"/></g></g>'; }
+function nacra(x,y,deg,c){ return '<g transform="translate('+x+','+y+') rotate('+deg+')">'+WAKE+
+  '<path d="M-7,-26 C-9,-14 -9,14 -7,24 L-4,24 C-5,14 -5,-14 -4,-26 Z" fill="'+c+'" stroke="#10303f" stroke-width="1.4"/>'+
+  '<path d="M7,-26 C9,-14 9,14 7,24 L4,24 C5,14 5,-14 4,-26 Z" fill="'+c+'" stroke="#10303f" stroke-width="1.4"/>'+
+  '<line x1="-6" y1="-8" x2="6" y2="-8" stroke="#10303f" stroke-width="1.3"/><line x1="-6" y1="12" x2="6" y2="12" stroke="#10303f" stroke-width="1.3"/>'+
+  '<g transform="scale(-1,1)"><path d="M0,-14 Q16,4 2,18 Q7,2 0,-14 Z" fill="#fbfdff" stroke="#33485a" stroke-width="1.2"/><circle cx="0" cy="-14" r="1.8" fill="#2c3e4c"/></g></g>'; }
+function kiteRig(x,y,c){ return '<g><ellipse cx="'+x+'" cy="'+y+'" rx="3" ry="12" fill="'+c+'" stroke="#10303f" stroke-width="1.4"/>'+
+  '<line x1="'+(x-2)+'" y1="'+(y-10)+'" x2="'+(x-6)+'" y2="'+(y-62)+'" stroke="#555" stroke-width="1"/><line x1="'+(x+2)+'" y1="'+(y-10)+'" x2="'+(x+8)+'" y2="'+(y-62)+'" stroke="#555" stroke-width="1"/>'+
+  '<path d="M'+(x-18)+','+(y-66)+' Q'+x+','+(y-82)+' '+(x+18)+','+(y-66)+' Q'+x+','+(y-72)+' '+(x-18)+','+(y-66)+' Z" fill="#8b5cf6" stroke="#5b3aa0" stroke-width="1.5"/></g>'; }
 /* ========= sea + wind ========= */
 function sea(id){ return '<defs><linearGradient id="'+id+'" x1="0" y1="0" x2="0" y2="1">'+
   '<stop offset="0" stop-color="#cfe9f7"/><stop offset=".55" stop-color="#8dc2e4"/><stop offset="1" stop-color="#5ea6d2"/></linearGradient></defs>'+
@@ -293,7 +308,12 @@ const DIAG = {
   trapezoid(){ return svgWrap(
     buoy(210,40,'1')+buoy(46,66,'2')+buoy(205,122,'4')+buoy(50,156,'3')+
     pinFlag(150,150)+rcBoat(250,150)+'<line x1="155" y1="150" x2="236" y2="150" stroke="#0a2540" stroke-width="2.2" stroke-dasharray="6 5" opacity=".8"/>'+txt(198,168,'זינוק','#0a2540',10)+
-    finFlag(250,182)+txt(275,180,'גמר','#0a2540',9.5)) }
+    finFlag(250,182)+txt(275,180,'גמר','#0a2540',9.5)) },
+  olympic1(){ return svgWrap(
+    '<g transform="translate(64,112) rotate(-32)">'+WAKE+dinghyHull(C_ROW)+'<g transform="scale(-1,1)">'+dinghyRig()+'</g></g>'+txt(64,162,'ILCA','#0a2540',11)+
+    '<g transform="translate(156,120) rotate(26)">'+WAKE+surfHull(C_THIRD)+surfRig()+'</g>'+txt(156,166,'iQFOiL','#0a2540',10.5)+
+    kiteRig(244,132,'#dc5636')+txt(244,166,'Formula Kite','#0a2540',10)); },
+  olympic2(){ return svgWrap(skiff49(92,114,-30,C_GIVE)+txt(92,166,'49er (סקיף)','#0a2540',10.5)+nacra(212,118,28,C_THIRD)+txt(212,166,'Nacra 17 (קטמרן)','#0a2540',10)); }
 };
 
 /* ========= flags ========= */
@@ -455,6 +475,29 @@ const MODULES = [
       {q:'מהו הסדר הנכון בטרפז?', opts:['1 ⟵ 2 ⟵ 3 ⟵ 4','4 ⟵ 3 ⟵ 2 ⟵ 1','אקראי'], a:0, ex:'עוקבים לפי מספרי הסימונים: 1,2,3,4.'}
     ]
   },
+  { id:'olympic', title:'ענפי השייט האולימפיים', icon:'🥇', color:'#fdf2df', bar:'#e0a11c', blurb:'10 הענפים שבמשחקים האולימפיים',
+    theory:[
+      {rule:'אולימפי', title:'10 הענפים האולימפיים', diag:'olympic1',
+       text:['בשייט האולימפי (פריז 2024 ולוס-אנג׳לס 2028) מתחרים ב-<b>10 ענפים</b>, בשלושה סוגי כלי שיט:',
+             '🏄 <b>גלשן רוח — iQFOiL</b>: ענף גברים וענף נשים. גלשן עם <b>סנפיר שמרים אותו מעל המים</b>.',
+             '🪁 <b>גלשן עפיפון — Formula Kite</b>: גברים ונשים. עפיפון ענק מושך גלשן מהיר מאוד.',
+             '⛵ <b>מפרשיות</b>: ILCA 7 (גברים), ILCA 6 (נשים), 470 (מעורב), 49er (גברים), 49erFX (נשים), Nacra 17 (מעורב).'],
+       tip:'ה-ILCA שאתם רואים באתר הוא בדיוק הדגם האולימפי החד-מפרש!'},
+      {rule:'אולימפי', title:'סוגי כלי השיט', diag:'olympic2',
+       text:['<b>ILCA</b> — מפרשית חד-אישית עם <b>מפרש אחד</b> (בעבר "לייזר"). מהירה וטכנית.',
+             '<b>49er / 49erFX</b> — <b>סקיף</b> דו-אישי מהיר עם כנפיים, טרפז וספינקר גדול.',
+             '<b>470</b> — מפרשית דו-אישית קלאסית (ענף <b>מעורב</b>: בן ובת יחד).',
+             '<b>Nacra 17</b> — <b>קטמרן</b> (שני גופים) מעופף, דו-אישי מעורב.'],
+       tip:'"מעופף" (foiling) = סנפיר מיוחד מרים את הכלי מעל פני המים — וכך שטים הרבה יותר מהר.'}
+    ],
+    quiz:[
+      {q:'כמה ענפי שייט יש באולימפיאדה?', opts:['5','10','20'], a:1, ex:'10 ענפים אולימפיים.'},
+      {q:'איזה כלי שיט הוא גלשן רוח אולימפי?', opts:['iQFOiL','470','Nacra 17'], a:0, ex:'iQFOiL — גלשן רוח מעופף.'},
+      {q:'ILCA היא…', opts:['מפרשית חד-אישית עם מפרש אחד','עפיפון','קטמרן'], a:0, ex:'ILCA = מפרשית חד-אישית, מפרש אחד (בעבר "לייזר").'},
+      {q:'מה מושך את גלשן ה-Formula Kite?', opts:['מנוע','עפיפון','גלים'], a:1, ex:'עפיפון ענק מושך את הגלשן.'},
+      {q:'מה זה כלי "מעופף" (foiling)?', opts:['שט מתחת למים','סנפיר מרים אותו מעל המים','שט לאחור'], a:1, ex:'סנפיר (foil) מרים את הכלי מעל פני המים.'}
+    ]
+  },
   { id:'flags', title:'דגלים ואותות תחרות', icon:'🏳️', color:'#eaf3fb', bar:'#0f8aa0', blurb:'איך ועדת התחרות מדברת איתנו', isFlags:true,
     flagGroups:[
       {h:'🚦 דגלי זינוק', items:[
@@ -554,7 +597,7 @@ function theory(id){ const m=MODULES.find(x=>x.id===id); if(m.isFlags)return fla
   htitle.textContent=m.title; crumbs.textContent='לימוד';
   const i=Math.max(0,Math.min(view.i||0,m.theory.length-1)); view.i=i; const t=m.theory[i];
   const isAnim=!!t.anim, stage=isAnim?animSVG(t.anim):DIAG[t.diag]();
-  const lmode = isAnim ? (ANIM[t.anim].solo?'solo':(t.anim==='r18'?'ext':'row')) : 'row';
+  const lmode = (id==='courses'||id==='olympic') ? 'solo' : (isAnim ? (ANIM[t.anim].solo?'solo':(t.anim==='r18'?'ext':'row')) : 'row');
   let dots=''; m.theory.forEach((_,k)=>dots+='<span class="dot '+(k===i?'on':'')+'"></span>');
   main.innerHTML='<div class="stagewrap"><div class="stage" id="stage">'+stage+'</div>'+(isAnim?'<button class="playbtn" id="play">▶ הפעלת הנפשה</button>':'')+'</div>'+
     legendHTML(lmode)+'<section class="card tcard"><h3><span class="ruletag">'+t.rule+'</span> '+t.title+'</h3>'+
