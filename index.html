@@ -114,6 +114,7 @@
   .frow .fsvg{width:62px; flex:0 0 auto; border-radius:6px; overflow:hidden; box-shadow:0 2px 6px rgba(0,0,0,.14); background:#fff; line-height:0}
   .frow .fsvg.combo{width:52px; border:0; box-shadow:none; background:transparent}
   .frow .fsvg svg{display:block; width:100%}
+  .frow .fsvg .flagpng, .flagquiz .fsvg .flagpng{display:block; width:100%; height:auto}
   .frow .gt{flex:1; min-width:120px} .frow .gt b{display:block; font-size:15px; font-weight:800}
   .frow .gt span{font-size:13px; color:var(--muted); font-weight:500}
   .fdemo{width:100%; margin-top:6px}
@@ -408,6 +409,8 @@ function classFlag(label,bg,fg){ const sh='sh'+(FID++);
     '<g transform="translate(2,2)"><rect width="120" height="80" fill="'+bg+'"/><rect width="120" height="80" fill="url(#'+sh+')"/>'+
     tspans+
     '<rect width="120" height="80" fill="none" stroke="#243744" stroke-width="1.5"/></g></svg>'; }
+// real class-flag images cropped from the Israel Sailing Association chart (assets/flags/)
+function flagImg(name){ return '<img class="flagpng" src="assets/flags/'+name+'.png" alt="" loading="lazy">'; }
 
 /* ========= content ========= */
 const MODULES = [
@@ -554,39 +557,6 @@ const MODULES = [
   },
   { id:'flags', title:'דגלים ואותות תחרות', icon:'🏳️', color:'#eaf3fb', bar:'#0f8aa0', blurb:'איך ועדת התחרות מדברת איתנו', isFlags:true,
     flagGroups:[
-      {h:'🏄 דגלי דגם — iQFOiL (אות התראה — חוק 26)', items:[
-        {name:'דגל דגם — iQFOiL 9', d:'הנפת דגל הדגם = אות ההתראה (5 דקות לזינוק) ומזהה איזה דגם מזניקים. iQFOiL 9 — מפרש 9 מ"ר (בוגרים).', rule:'חוק 26', snd:'אות קולי אחד', custom:classFlag('iQFOiL 9','#0e6ba8','#fff')},
-        {name:'דגל דגם — iQFOiL 9 · צי II', d:'אותו דגם (iQFOiL 9), צי מספר 2 — חלוקה לצי נוסף כשיש הרבה מתחרים.', rule:'חוק 26', snd:'אות קולי אחד', custom:classFlag('iQF 9 II','#0b4f7d','#fff')},
-        {name:'דגל דגם — נוער iQFOiL 8', d:'iQFOiL 8 — מפרש 8 מ"ר, קטגוריית נוער.', rule:'חוק 26', snd:'אות קולי אחד', custom:classFlag('iQF 8','#1486c9','#fff')},
-        {name:'דגל דגם — נוער iQFOiL 8 · צי II', d:'iQFOiL 8 נוער, צי מספר 2.', rule:'חוק 26', snd:'אות קולי אחד', custom:classFlag('iQF 8 II','#0f6498','#fff')},
-        {name:'דגל דגם — iQFOiL 7', d:'iQFOiL 7 — מפרש 7 מ"ר (צעירים).', rule:'חוק 26', snd:'אות קולי אחד', custom:classFlag('iQF 7','#3aa0d8','#fff')},
-        {name:'דגל דגם — iQFOiL 7 · צי II', d:'iQFOiL 7, צי מספר 2.', rule:'חוק 26', snd:'אות קולי אחד', custom:classFlag('iQF 7 II','#2a84b8','#fff')},
-        {name:'דגל דגם — אולימפי iQFOiL', d:'דגם ה-iQFOiL האולימפי (הקטגוריה הבכירה).', rule:'חוק 26', snd:'אות קולי אחד', custom:classFlag('iQF אולימפי','#063a5c','#fff')},
-        {name:'דגל דגם — אולימפי iQFOiL · צי II', d:'דגם ה-iQFOiL האולימפי, צי מספר 2.', rule:'חוק 26', snd:'אות קולי אחד', custom:classFlag('אולימפי II','#042a43','#fff')}
-      ]},
-      {h:'🏄 דגלי דגם — BIC Techno (לפי שטח המפרש)', items:[
-        {name:'דגל דגם — BIC 4.0', d:'גלשן BIC Techno, מפרש 4.0 מ"ר (הקטן ביותר).', rule:'חוק 26', snd:'אות קולי אחד', custom:classFlag('BIC 4.0','#f4c20d','#1b2a33')},
-        {name:'דגל דגם — BIC 5.0', d:'גלשן BIC Techno, מפרש 5.0 מ"ר.', rule:'חוק 26', snd:'אות קולי אחד', custom:classFlag('BIC 5.0','#c0208f','#fff')},
-        {name:'דגל דגם — BIC 6.8', d:'גלשן BIC Techno, מפרש 6.8 מ"ר.', rule:'חוק 26', snd:'אות קולי אחד', custom:classFlag('BIC 6.8','#2a9152','#fff')},
-        {name:'דגל דגם — BIC 7.8', d:'גלשן BIC Techno, מפרש 7.8 מ"ר (הגדול ביותר).', rule:'חוק 26', snd:'אות קולי אחד', custom:classFlag('BIC 7.8','#0f8aa0','#fff')}
-      ]},
-      {h:'⛵ דגלי דגם — לייזר / ILCA', items:[
-        {name:'דגל דגם — לייזר 4.7 (ILCA 4)', d:'מפרשית ILCA עם מפרש 4.7 מ"ר (הקטן) — צעירים.', rule:'חוק 26', snd:'אות קולי אחד', custom:classFlag('לייזר 4.7','#e07a1f','#fff')},
-        {name:'דגל דגם — לייזר רדיאל (ILCA 6)', d:'מפרשית ILCA עם מפרש רדיאל 5.76 מ"ר.', rule:'חוק 26', snd:'אות קולי אחד', custom:classFlag('לייזר רדיאל','#d12c2c','#fff')},
-        {name:'דגל דגם — לייזר סטנדרט (ILCA 7)', d:'מפרשית ILCA עם מפרש סטנדרט 7 מ"ר (הדגם האולימפי).', rule:'חוק 26', snd:'אות קולי אחד', custom:classFlag('לייזר סטנדרט','#a31515','#fff')}
-      ]},
-      {h:'⛵ דגלי דגם — אופטימיסט', items:[
-        {name:'דגל דגם — אופטימיסט משה"ח', d:'אופטימיסט, קבוצת משרד החינוך (מתחילים).', rule:'חוק 26', snd:'אות קולי אחד', custom:classFlag('אופטי משה"ח','#1b4fd6','#fff')},
-        {name:'דגל דגם — אופטימיסט ירוק', d:'אופטימיסט, "צי ירוק" — רמת ביניים.', rule:'חוק 26', snd:'אות קולי אחד', custom:classFlag('אופטי ירוק','#2a9152','#fff')},
-        {name:'דגל דגם — אופטימיסט בינ"ל', d:'אופטימיסט בינלאומי — הרמה התחרותית.', rule:'חוק 26', snd:'אות קולי אחד', custom:classFlag('אופטי בינ"ל','#0a2540','#fff')}
-      ]},
-      {h:'⛵ דגלי דגם — שאר הדגמים', items:[
-        {name:'דגל דגם — 470', d:'מפרשית 470 (זוגית, מעורבת) — דגם אולימפי.', rule:'חוק 26', snd:'אות קולי אחד', custom:classFlag('470','#1b4fd6','#fff')},
-        {name:'דגל דגם — 49er', d:'סקיף 49er (זוגי, מהיר).', rule:'חוק 26', snd:'אות קולי אחד', custom:classFlag('49er','#111','#f4c20d')},
-        {name:'דגל דגם — RS Feva', d:'מפרשית RS Feva (זוגית, לצעירים).', rule:'חוק 26', snd:'אות קולי אחד', custom:classFlag('RS Feva','#e0481f','#fff')},
-        {name:'דגל דגם — קייט', d:'גלשן עפיפון (קייט).', rule:'חוק 26', snd:'אות קולי אחד', custom:classFlag('קייט','#8b5cf6','#fff')},
-        {name:'דגל דגם — קייט אולימפי', d:'Formula Kite — דגם העפיפון האולימפי.', rule:'חוק 26', snd:'אות קולי אחד', custom:classFlag('קייט אולימפי','#6d28d9','#fff')}
-      ]},
       {h:'🚦 דגלי זינוק', items:[
         {k:'P', name:'דגל P — אות היכון', d:'דקה אחת לפני הזינוק: להתכונן! חצית מוקדם? חוזרים ע"י חצייה חזרה מתחת לקו.', anim:'startP', animlbl:'הדגמת חזרה (דגל P)'},
         {k:'I', name:'דגל I — חוק 30.1', d:'בדקה האחרונה: אם חצית — חוזרים מסביב לקצה הקו.', anim:'startI', animlbl:'הדגמת חזרה (דגל I)'},
@@ -627,9 +597,54 @@ const MODULES = [
       {q:'מה אומר דגל X?', opts:['מישהי זינקה מוקדם — החזרה','המסלול קוצר','דחייה'], a:0, ex:'X = החזרה בודדת.', flag:'X'},
       {q:'מה אומר "מחליף ראשון"?', opts:['החזרה כללית','המסלול קוצר','ביטול'], a:0, ex:'החזרה כללית.', flag:'sub1'},
       {q:'מה אומר דגל S?', opts:['המסלול קוצר','ביטול','להתכונן'], a:0, ex:'S = קיצור המסלול.', flag:'S'},
-      {q:'מה המשמעות של דגל דגם (למשל ILCA)?', opts:['אות התראה — 5 דקות לזינוק','חובת ציפה','ביטול'], a:0, ex:'הנפת דגל הדגם היא אות ההתראה (חוק 26) — 5 דקות לפני הזינוק.'},
       {q:'כמה צפירות מלוות ביטול שיוט (דגל N)?', opts:['צפירה אחת','שתי צפירות','שלוש צפירות'], a:2, ex:'ביטול = שלושה אותות קוליים (דגל N).', flag:'N'},
       {q:'כמה צפירות מלוות דחיית שיוט (דגל AP)?', opts:['שתי צפירות','צפירה אחת','ללא'], a:0, ex:'דחייה = שני אותות קוליים (דגל AP).', flag:'AP'}
+    ]
+  },
+  { id:'classflags', title:'דגלי דגם', icon:'🚩', color:'#fef1e2', bar:'#e0841f', blurb:'הדגל של כל סוג כלי שיט', isFlags:true,
+    galleryIntro:'לכל <b>דגם</b> (סוג כלי שיט) יש <b>דגל משלו</b>. הנפת דגל הדגם היא <b>אות ההתראה</b> (חוק 26) — 5 דקות לפני הזינוק — והיא מזהה איזה דגם מזניקים עכשיו. הדגלים כאן הם <b>בדיוק כפי שמופיעים בטבלת איגוד השייט</b>.',
+    flagGroups:[
+      {h:'🏄 iQFOiL (גלשני רוח מעופפים)', items:[
+        {name:'iQFOiL 9', d:'מפרש 9 מ"ר.', rule:'חוק 26', snd:'אות קולי אחד', custom:flagImg('iqf9')},
+        {name:'iQFOiL 9 · צי II', d:'אותו דגם, צי (קבוצה) מספר 2.', rule:'חוק 26', snd:'אות קולי אחד', custom:flagImg('iqf9_2')},
+        {name:'אולימפי iQFOiL 8', d:'דגם ה-iQFOiL 8 האולימפי.', rule:'חוק 26', snd:'אות קולי אחד', custom:flagImg('iqf_oly8')},
+        {name:'אולימפי iQFOiL 8 · צי II', d:'אולימפי iQFOiL 8, צי מספר 2.', rule:'חוק 26', snd:'אות קולי אחד', custom:flagImg('iqf_oly8_2')},
+        {name:'נוער iQFOiL 8', d:'מפרש 8 מ"ר, קטגוריית נוער.', rule:'חוק 26', snd:'אות קולי אחד', custom:flagImg('iqf_n8')},
+        {name:'נוער iQFOiL 8 · צי II', d:'נוער iQFOiL 8, צי מספר 2.', rule:'חוק 26', snd:'אות קולי אחד', custom:flagImg('iqf_n8_2')},
+        {name:'iQFOiL 7', d:'מפרש 7 מ"ר (צעירים).', rule:'חוק 26', snd:'אות קולי אחד', custom:flagImg('iqf7')},
+        {name:'iQFOiL 7 · צי II', d:'iQFOiL 7, צי מספר 2.', rule:'חוק 26', snd:'אות קולי אחד', custom:flagImg('iqf7_2')}
+      ]},
+      {h:'🏄 BIC Techno (לפי שטח המפרש)', items:[
+        {name:'BIC 4.0', d:'גלשן BIC Techno, מפרש 4.0 מ"ר (הקטן).', rule:'חוק 26', snd:'אות קולי אחד', custom:flagImg('bic40')},
+        {name:'BIC 5.0', d:'גלשן BIC Techno, מפרש 5.0 מ"ר.', rule:'חוק 26', snd:'אות קולי אחד', custom:flagImg('bic50')},
+        {name:'BIC 6.8', d:'גלשן BIC Techno, מפרש 6.8 מ"ר.', rule:'חוק 26', snd:'אות קולי אחד', custom:flagImg('bic68')},
+        {name:'BIC 7.8', d:'גלשן BIC Techno, מפרש 7.8 מ"ר (הגדול).', rule:'חוק 26', snd:'אות קולי אחד', custom:flagImg('bic78')}
+      ]},
+      {h:'⛵ לייזר / ILCA', items:[
+        {name:'לייזר 4.7', d:'מפרשית ILCA עם מפרש 4.7 מ"ר (הקטן).', rule:'חוק 26', snd:'אות קולי אחד', custom:flagImg('laser47')},
+        {name:'לייזר רדיאל', d:'מפרשית ILCA עם מפרש רדיאל 5.76 מ"ר.', rule:'חוק 26', snd:'אות קולי אחד', custom:flagImg('laser_radial')},
+        {name:'לייזר סטנדרט', d:'מפרשית ILCA עם מפרש סטנדרט 7 מ"ר (הדגם האולימפי).', rule:'חוק 26', snd:'אות קולי אחד', custom:flagImg('laser_std')}
+      ]},
+      {h:'⛵ אופטימיסט', items:[
+        {name:'אופטימיסט משה"ח', d:'אופטימיסט — קבוצת משרד החינוך (מתחילים).', rule:'חוק 26', snd:'אות קולי אחד', custom:flagImg('opti_mohach')},
+        {name:'אופטימיסט ירוק', d:'אופטימיסט — "צי ירוק" (רמת ביניים).', rule:'חוק 26', snd:'אות קולי אחד', custom:flagImg('opti_green')},
+        {name:'אופטימיסט בינ"ל', d:'אופטימיסט בינלאומי (הרמה התחרותית).', rule:'חוק 26', snd:'אות קולי אחד', custom:flagImg('opti_intl')}
+      ]},
+      {h:'⛵ כלים נוספים', items:[
+        {name:'470', d:'מפרשית 470 (זוגית, מעורבת) — דגם אולימפי.', rule:'חוק 26', snd:'אות קולי אחד', custom:flagImg('c470')},
+        {name:'420', d:'מפרשית 420 (זוגית, לצעירים).', rule:'חוק 26', snd:'אות קולי אחד', custom:flagImg('c420')},
+        {name:'RS Feva', d:'מפרשית RS Feva (זוגית, לצעירים).', rule:'חוק 26', snd:'אות קולי אחד', custom:flagImg('rsfeva')}
+      ]},
+      {h:'🪁 גלשני עפיפון (קייט)', items:[
+        {name:'קייט אולימפי', d:'Formula Kite / IKA — דגם העפיפון האולימפי.', rule:'חוק 26', snd:'אות קולי אחד', custom:flagImg('kite_oly')},
+        {name:'קייט קדטים', d:'קייט לקטגוריית הנוער (Youth Foil).', rule:'חוק 26', snd:'אות קולי אחד', custom:flagImg('kite_cadet')}
+      ]}
+    ],
+    quiz:[
+      {q:'מה המשמעות של הנפת דגל דגם (למשל iQFOiL או אופטימיסט)?', opts:['אות התראה — 5 דקות לזינוק','חובת ציפה','ביטול'], a:0, ex:'הנפת דגל הדגם = אות ההתראה (חוק 26), 5 דקות לפני הזינוק, ומזהה איזה דגם מזניקים.'},
+      {q:'לפי מה נבדלים דגלי ה-BIC Techno זה מזה?', opts:['לפי שטח המפרש (4.0 / 5.0 / 6.8 / 7.8)','לפי צבע הגלשן','לפי גיל המתחרה'], a:0, ex:'כל דגל BIC מסמן שטח מפרש אחר.'},
+      {q:'מה מסמן "צי II" על דגל דגם?', opts:['חלוקה לצי (קבוצה) נוסף כשיש הרבה מתחרים','שם של ספונסר','סוג אחר של מפרש'], a:0, ex:'כשיש הרבה מתחרים מחלקים אותם לכמה "ציים"; צי II = הקבוצה השנייה.'},
+      {q:'כמה אותות קוליים (צפירות) מלווים הנפת דגל דגם?', opts:['אות קולי אחד','שתי צפירות','ללא אות'], a:0, ex:'דגל הדגם (אות התראה) מלווה באות קולי אחד.'}
     ]
   }
 ];
@@ -701,7 +716,8 @@ function theory(id){ const m=MODULES.find(x=>x.id===id); if(m.isFlags)return fla
   const tq=document.getElementById('toq'); if(tq)tq.onclick=()=>go({name:'quiz',id}); }
 
 function flagGallery(m){ htitle.textContent=m.title; crumbs.textContent='לימוד הדגלים';
-  let h='<p class="lead">ועדת התחרות מניפה דגלים ומלווה כל אחד ב<b>צפירות</b> (אותות קוליים). ליד כל דגל רשום <b>החוק</b> שהוא מייצג. דגלי P ו-I כוללים הדגמה בלחיצה.</p>';
+  const intro=m.galleryIntro||'ועדת התחרות מניפה דגלים ומלווה כל אחד ב<b>צפירות</b> (אותות קוליים). ליד כל דגל רשום <b>החוק</b> שהוא מייצג. דגלי P ו-I כוללים הדגמה בלחיצה.';
+  let h='<p class="lead">'+intro+'</p>';
   let demoCount=0;
   m.flagGroups.forEach(g=>{ h+='<div class="flagsec">'+g.h+'</div><section class="card" style="padding:7px 15px">';
     g.items.forEach(f=>{ const combo=f.k&&f.k.indexOf('/')>-1, svg=f.custom||flagSVG(f.k), snd=f.snd||SND[f.k], rule=f.rule||(f.k?FRULE[f.k]:'');
