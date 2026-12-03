@@ -123,6 +123,10 @@
   .flagquiz .fsvg{width:120px; border-radius:9px; overflow:hidden; box-shadow:0 4px 12px rgba(0,0,0,.16); line-height:0}
   .flagquiz .fsvg.combo{border:0; box-shadow:none; width:92px}
   .flagquiz svg{display:block; width:100%}
+  .chips{display:flex; flex-wrap:wrap; gap:6px; margin-top:6px}
+  .snd{display:inline-block; background:#eef3f8; border:1px solid #d7e3ee; color:#355066; border-radius:99px; padding:2px 9px; font-size:11.5px; font-weight:800}
+  .frule{display:inline-block; background:#eef7f0; border:1px solid #cbe6d4; color:#1d6b40; border-radius:99px; padding:2px 9px; font-size:11.5px; font-weight:800}
+  .sndbadge{position:absolute; top:8px; inset-inline-start:8px; background:#0a2540; color:#fff; border-radius:99px; padding:5px 11px; font-size:12px; font-weight:800; z-index:2; box-shadow:0 2px 6px rgba(0,0,0,.28)}
   .pill{display:inline-block; background:#eaf3fb; color:var(--ocean-d); border:1px solid #cfe3f3; border-radius:99px; padding:5px 14px; font-size:13px; font-weight:800}
   .confetti{position:fixed; inset:0; pointer-events:none; z-index:60; overflow:hidden}
   .conf{position:absolute; width:10px; height:14px; top:-20px; border-radius:2px; animation:fall linear forwards}
@@ -157,23 +161,38 @@ let CRAFT=(function(){ try{return localStorage.getItem('craft')||'boat';}catch(e
 const WAKE='<g opacity=".5"><path d="M-4,24 C-7,33 -9,41 -11,49" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round"/><path d="M4,24 C7,33 9,41 11,49" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round"/></g>';
 // ILCA (Laser) dinghy: slim hull, ONE sail
 function dinghyHull(c){ return '<g>'+
-  '<path d="M0,-30 C6,-16 7,7 5,20 Q5,26 0,27 Q-5,26 -5,20 C-7,7 -6,-16 0,-30 Z" fill="'+c+'" stroke="#10303f" stroke-width="1.8"/>'+
-  '<path d="M0,-24 C4,-13 5,4 3.5,15 Q3.5,19 0,19 Q-3.5,19 -3.5,15 C-5,4 -4,-13 0,-24 Z" fill="#ffffff" opacity=".2"/>'+
-  '<ellipse cx="0" cy="8" rx="2.8" ry="5" fill="#10303f" opacity=".3"/>'+
-  '<rect x="-0.9" y="-13" width="1.8" height="20" rx="0.9" fill="#13303f" opacity=".5"/></g>'; }
+  '<path d="M0,-32 C6,-18 8,3 7,17 C7,22 4,26 0,26 C-4,26 -7,22 -7,17 C-8,3 -6,-18 0,-32 Z" fill="#eef3f7" stroke="#1b3140" stroke-width="1.7"/>'+
+  '<path d="M0,-27 C4,-15 6,2 5,15 C5,19 3,22 0,22 C-3,22 -5,19 -5,15 C-6,2 -4,-15 0,-27 Z" fill="'+c+'"/>'+
+  '<path d="M0,-27 C3,-17 4,-2 3.2,6 L-3.2,6 C-4,-2 -3,-17 0,-27 Z" fill="#ffffff" opacity=".28"/>'+
+  '<rect x="-3.4" y="3" width="6.8" height="13" rx="3" fill="#15303f" opacity=".6"/>'+
+  '<rect x="-0.8" y="-7" width="1.6" height="8" rx="0.8" fill="#15303f" opacity=".6"/>'+
+  '<line x1="0" y1="24" x2="0" y2="32" stroke="#15303f" stroke-width="1.6" opacity=".5"/></g>'; }
 function dinghyRig(){ return
-  '<line x1="0" y1="-13" x2="3" y2="18" stroke="#2c3e4c" stroke-width="1.6"/>'+
-  '<path d="M0,-13 Q18,6 3,19 Q8,3 0,-13 Z" fill="#fbfdff" stroke="#33485a" stroke-width="1.3"/>'+
-  '<circle cx="0" cy="-13" r="2.1" fill="#2c3e4c"/>'; }
+  '<path d="M0,-18 L5,-31 Q20,-13 23,9 Q11,-2 0,-18 Z" fill="#f6f9fc" stroke="#33485a" stroke-width="1.2"/>'+
+  '<g stroke="#c3d0da" stroke-width="0.8"><line x1="3" y1="-22" x2="15" y2="-13"/><line x1="1" y1="-15" x2="19" y2="-4"/><line x1="0" y1="-9" x2="22" y2="6"/></g>'+
+  '<line x1="0" y1="-18" x2="5" y2="-31" stroke="#2c3e4c" stroke-width="2"/>'+
+  '<line x1="0" y1="-18" x2="22" y2="9" stroke="#33485a" stroke-width="1.1"/>'+
+  '<circle cx="0" cy="-18" r="1.9" fill="#2c3e4c"/>'+
+  '<line x1="-2" y1="9" x2="-11" y2="4" stroke="#16222b" stroke-width="3.4" stroke-linecap="round"/>'+
+  '<circle cx="-12" cy="3" r="2.6" fill="#e8b98a"/>'+
+  '<line x1="-1" y1="7" x2="9" y2="-5" stroke="#16222b" stroke-width="1.6" stroke-linecap="round"/>'; }
 // Windsurfer: narrow board + cambered sail + sailor
 function surfHull(c){ return '<g>'+
-  '<path d="M0,-32 C4,-17 4,11 2.6,22 Q2.6,29 0,31 Q-2.6,29 -2.6,22 C-4,11 -4,-17 0,-32 Z" fill="'+c+'" stroke="#10303f" stroke-width="1.6"/>'+
-  '<ellipse cx="0" cy="2" rx="1.3" ry="11" fill="#ffffff" opacity=".25"/></g>'; }
+  '<path d="M0,-33 C7,-21 8,7 6,24 C5,30 3,33 0,33 C-3,33 -5,30 -6,24 C-8,7 -7,-21 0,-33 Z" fill="#f2f6f9" stroke="#1b3140" stroke-width="1.6"/>'+
+  '<path d="M0,-17 C4,-9 4,10 3,19 C2.4,23 1.4,25 0,25 C-1.4,25 -2.4,23 -3,19 C-4,10 -4,-9 0,-17 Z" fill="'+c+'" opacity=".9"/>'+
+  '<path d="M0,-33 C4,-26 4,-21 2.5,-19 L-2.5,-19 C-4,-21 -4,-26 0,-33 Z" fill="'+c+'" opacity=".55"/>'+
+  '<path d="M0,29 l-2,7 l4,0 Z" fill="#1b3140" opacity=".45"/></g>'; }
 function surfRig(){ return
-  '<path d="M0,-18 C15,-9 19,5 9,16 C6,6 4,-6 0,-18 Z" fill="#fbfdff" stroke="#33485a" stroke-width="1.3"/>'+
-  '<path d="M0,-2 Q12,1 8,9" fill="none" stroke="#2c3e4c" stroke-width="1.3"/>'+
-  '<circle cx="0" cy="-2" r="1.8" fill="#2c3e4c"/>'+
-  '<circle cx="-4" cy="0" r="3.3" fill="#17303f"/>'; }
+  '<path d="M0,-7 L8,-24 Q22,-11 26,9 Q13,2 0,-7 Z" fill="#f4f8fb" stroke="#33485a" stroke-width="1.2"/>'+     // sail (triangle, to leeward +x)
+  '<path d="M6,-7 L10,-15 L15,-6 Q10,-3 6,-7 Z" fill="#cfe2ef" opacity=".7"/>'+                                 // clear window
+  '<g stroke="#c3d0da" stroke-width="0.8"><line x1="4" y1="-15" x2="17" y2="-10"/><line x1="2" y1="-9" x2="21" y2="-2"/><line x1="1" y1="-3" x2="24" y2="7"/></g>'+ // battens
+  '<line x1="0" y1="-7" x2="8" y2="-24" stroke="#2c3e4c" stroke-width="2"/>'+                                   // mast/luff
+  '<path d="M1,-9 Q15,-8 25,8" fill="none" stroke="#33485a" stroke-width="1.1"/>'+                              // wishbone boom
+  '<circle cx="0" cy="-7" r="1.9" fill="#2c3e4c"/>'+                                                            // mast foot
+  '<line x1="-5" y1="1" x2="3" y2="-8" stroke="#16222b" stroke-width="2" stroke-linecap="round"/>'+            // arm
+  '<line x1="-5" y1="1" x2="12" y2="-2" stroke="#16222b" stroke-width="1.6" stroke-linecap="round"/>'+          // arm to boom
+  '<ellipse cx="-7" cy="4" rx="3.3" ry="4.6" fill="#1f6dd0"/>'+                                                 // torso (windward)
+  '<circle cx="-8" cy="-1" r="2.6" fill="#e8b98a"/>'; }                                                         // head
 function craftHull(c){ return CRAFT==='surf'?surfHull(c):dinghyHull(c); }
 function craftRig(){ return CRAFT==='surf'?surfRig():dinghyRig(); }
 function boatEl(id,color){ return '<g id="'+id+'">'+WAKE+craftHull(color)+'<g class="rig">'+craftRig()+'</g></g>'; }
@@ -265,7 +284,7 @@ const ANIM = {
     {id:'apP',color:'#6b3fb5',keys:[{t:0,x:118,y:188,deg:42,sail:1},{t:.22,x:165,y:122,deg:42,sail:1},{t:.32,x:168,y:120,deg:132,sail:1},{t:.5,x:150,y:170,deg:150,sail:1},{t:.6,x:150,y:150,deg:42,sail:1},{t:1,x:198,y:50,deg:42,sail:1}]} ]},
   // I flag: round the end (pin) of the line, then start — close-hauled, never into the wind
   startI:{ dur:6800, solo:true, statics:startLine(), boats:[
-    {id:'apI',color:'#6b3fb5',keys:[{t:0,x:152,y:188,deg:42,sail:1},{t:.2,x:176,y:124,deg:42,sail:1},{t:.3,x:176,y:122,deg:150,sail:1},{t:.44,x:122,y:150,deg:210,sail:-1},{t:.55,x:96,y:166,deg:250,sail:-1},{t:.66,x:100,y:150,deg:-42,sail:-1},{t:1,x:70,y:50,deg:-42,sail:-1}]} ]}
+    {id:'apI',color:'#6b3fb5',keys:[{t:0,x:140,y:188,deg:42,sail:1},{t:.16,x:162,y:122,deg:42,sail:1},{t:.26,x:156,y:120,deg:150,sail:1},{t:.4,x:112,y:136,deg:205,sail:-1},{t:.5,x:82,y:146,deg:235,sail:-1},{t:.58,x:70,y:160,deg:285,sail:-1},{t:.68,x:86,y:172,deg:345,sail:-1},{t:.77,x:100,y:152,deg:-45,sail:-1},{t:1,x:78,y:54,deg:-42,sail:-1}]} ]}
 };
 function lerp(a,b,u){ return a+(b-a)*u; }
 function ease(p){ return p<.5?2*p*p:1-Math.pow(-2*p+2,2)/2; }
@@ -354,6 +373,20 @@ function flagSVG(key){ const sh='sh'+(FID++);
       if(i<parts.length-1) g+='<text x="'+(poleX+9+fw*0.42)+'" y="'+(y+fh+gap-9)+'" font-size="17" font-weight="900" text-anchor="middle" fill="#0a2540" style="paint-order:stroke" stroke="#fff" stroke-width="3">מעל</text>'; });
     return '<svg viewBox="0 0 '+W+' '+H+'" xmlns="http://www.w3.org/2000/svg">'+g+'</svg>'; }
   return '<svg viewBox="0 0 124 84" xmlns="http://www.w3.org/2000/svg">'+sheenDef(sh)+flagBody(key,2,2,120,80,sh)+'</svg>'; }
+/* sound signals + rule reference per flag (from the rule book) */
+const SND={P:'אות קולי אחד',I:'אות קולי אחד',Z:'אות קולי אחד',U:'אות קולי אחד',black:'אות קולי אחד',
+  AP:'שני אותות קוליים','AP/A':'שני אותות קוליים','AP/H':'שני אותות קוליים','AP/num1':'שני אותות קוליים',
+  N:'שלושה אותות קוליים','N/A':'שלושה אותות קוליים','N/H':'שלושה אותות קוליים',
+  X:'אות קולי אחד',sub1:'שני אותות קוליים',S:'שני אותות קוליים',C:'אותות קוליים חוזרים',Y:'אות קולי אחד',orange:'אות קולי אחד',blue:'ללא אות קולי'};
+const FRULE={P:'חוק 26 (אות הכנה)',I:'חוק 30.1',Z:'חוק 30.2',U:'חוק 30.3',black:'חוק 30.4',
+  AP:'אותות תחרות (דחייה)','AP/A':'אותות תחרות','AP/H':'אותות תחרות','AP/num1':'אותות תחרות',
+  N:'חוק 32 (ביטול)','N/A':'חוק 32','N/H':'חוק 32',
+  X:'חוק 29.1',sub1:'חוק 29.2',S:'חוק 32.2',C:'חוק 33',Y:'חוק 40',orange:'אותות תחרות',blue:'אותות תחרות'};
+function classFlag(label,bg,fg){ const sh='sh'+(FID++),fs=label.length>4?16:23;
+  return '<svg viewBox="0 0 124 84" xmlns="http://www.w3.org/2000/svg">'+sheenDef(sh)+
+    '<g transform="translate(2,2)"><rect width="120" height="80" fill="'+bg+'"/><rect width="120" height="80" fill="url(#'+sh+')"/>'+
+    '<text x="60" y="48" font-size="'+fs+'" font-weight="900" text-anchor="middle" fill="'+fg+'">'+label+'</text>'+
+    '<rect width="120" height="80" fill="none" stroke="#243744" stroke-width="1.5"/></g></svg>'; }
 
 /* ========= content ========= */
 const MODULES = [
@@ -500,6 +533,14 @@ const MODULES = [
   },
   { id:'flags', title:'דגלים ואותות תחרות', icon:'🏳️', color:'#eaf3fb', bar:'#0f8aa0', blurb:'איך ועדת התחרות מדברת איתנו', isFlags:true,
     flagGroups:[
+      {h:'⛵ דגלי דגם (אות התראה — חוק 26)', items:[
+        {name:'דגל דגם — ILCA (לייזר)', d:'לכל דגם דגל משלו. הנפתו = אות ההתראה, 5 דקות לפני הזינוק, ומזהה איזה דגם מזניקים.', rule:'חוק 26', snd:'אות קולי אחד', custom:classFlag('ILCA','#d12c2c','#fff')},
+        {name:'דגל דגם — iQFOiL', d:'דגל הדגם של גלשני הרוח iQFOiL.', rule:'חוק 26', snd:'אות קולי אחד', custom:classFlag('iQFOiL','#0e6ba8','#fff')},
+        {name:'דגל דגם — 470', d:'דגל הדגם של ה-470.', rule:'חוק 26', snd:'אות קולי אחד', custom:classFlag('470','#1b4fd6','#fff')},
+        {name:'דגל דגם — 49er', d:'דגל הדגם של ה-49er.', rule:'חוק 26', snd:'אות קולי אחד', custom:classFlag('49er','#111','#f4c20d')},
+        {name:'דגל דגם — אופטימיסט', d:'דגל הדגם של האופטימיסט.', rule:'חוק 26', snd:'אות קולי אחד', custom:classFlag('OPTI','#2a9152','#fff')},
+        {name:'דגל דגם — Formula Kite', d:'דגל הדגם של גלשני העפיפון.', rule:'חוק 26', snd:'אות קולי אחד', custom:classFlag('KITE','#8b5cf6','#fff')}
+      ]},
       {h:'🚦 דגלי זינוק', items:[
         {k:'P', name:'דגל P — אות היכון', d:'דקה אחת לפני הזינוק: להתכונן! חצית מוקדם? חוזרים ע"י חצייה חזרה מתחת לקו.', anim:'startP', animlbl:'הדגמת חזרה (דגל P)'},
         {k:'I', name:'דגל I — חוק 30.1', d:'בדקה האחרונה: אם חצית — חוזרים מסביב לקצה הקו.', anim:'startI', animlbl:'הדגמת חזרה (דגל I)'},
@@ -539,7 +580,10 @@ const MODULES = [
       {q:'איזה דגל = "חובה חגורת ציפה"?', opts:['Y','S','X'], a:0, ex:'דגל Y.', flag:'Y'},
       {q:'מה אומר דגל X?', opts:['מישהי זינקה מוקדם — החזרה','המסלול קוצר','דחייה'], a:0, ex:'X = החזרה בודדת.', flag:'X'},
       {q:'מה אומר "מחליף ראשון"?', opts:['החזרה כללית','המסלול קוצר','ביטול'], a:0, ex:'החזרה כללית.', flag:'sub1'},
-      {q:'מה אומר דגל S?', opts:['המסלול קוצר','ביטול','להתכונן'], a:0, ex:'S = קיצור המסלול.', flag:'S'}
+      {q:'מה אומר דגל S?', opts:['המסלול קוצר','ביטול','להתכונן'], a:0, ex:'S = קיצור המסלול.', flag:'S'},
+      {q:'מה המשמעות של דגל דגם (למשל ILCA)?', opts:['אות התראה — 5 דקות לזינוק','חובת ציפה','ביטול'], a:0, ex:'הנפת דגל הדגם היא אות ההתראה (חוק 26) — 5 דקות לפני הזינוק.'},
+      {q:'כמה צפירות מלוות ביטול שיוט (דגל N)?', opts:['צפירה אחת','שתי צפירות','שלוש צפירות'], a:2, ex:'ביטול = שלושה אותות קוליים (דגל N).', flag:'N'},
+      {q:'כמה צפירות מלוות דחיית שיוט (דגל AP)?', opts:['שתי צפירות','צפירה אחת','ללא'], a:0, ex:'דחייה = שני אותות קוליים (דגל AP).', flag:'AP'}
     ]
   }
 ];
@@ -565,7 +609,7 @@ function home(){ htitle.textContent='לומדים חוקי שייט'; crumbs.tex
   let h='<section class="card hero"><div class="heroart">'+svgWrap(placeBoat(100,120,-40,-1,'#eef4f8')+placeBoat(205,135,32,1,'#ffd98a'))+'</div>'+
     '<h2>לומדים חוקי שייט</h2><p>הסברים, הנפשות ותרגול — בשפת ספר החוקים.</p></section>'+
     '<div style="font-weight:800;margin:2px 3px 7px;font-size:14px;color:var(--muted)">בחרו כלי שיט להנפשות</div>'+
-    '<div class="csel"><button class="cseg '+(CRAFT==='boat'?'on':'')+'" data-craft="boat">⛵ מפרשית (ILCA)</button>'+
+    '<div class="csel"><button class="cseg '+(CRAFT==='boat'?'on':'')+'" data-craft="boat">⛵ סירה (ILCA)</button>'+
     '<button class="cseg '+(CRAFT==='surf'?'on':'')+'" data-craft="surf">🏄 גולש רוח</button></div>'+
     '<h2>בחרו נושא</h2>';
   MODULES.forEach(m=>{ const t=(m.quiz||[]).length,p=loadProg()[m.id],pct=p&&p.done?Math.round(((p.best||0)/t)*100):0,st=stars(m.id,t);
@@ -611,17 +655,18 @@ function theory(id){ const m=MODULES.find(x=>x.id===id); if(m.isFlags)return fla
   const tq=document.getElementById('toq'); if(tq)tq.onclick=()=>go({name:'quiz',id}); }
 
 function flagGallery(m){ htitle.textContent=m.title; crumbs.textContent='לימוד הדגלים';
-  let h='<p class="lead">ועדת התחרות מניפה דגלים כדי להודיע למפרשיות מה קורה. דגלי P ו-I כוללים הדגמה בלחיצה:</p>';
+  let h='<p class="lead">ועדת התחרות מניפה דגלים ומלווה כל אחד ב<b>צפירות</b> (אותות קוליים). ליד כל דגל רשום <b>החוק</b> שהוא מייצג. דגלי P ו-I כוללים הדגמה בלחיצה.</p>';
   let demoCount=0;
   m.flagGroups.forEach(g=>{ h+='<div class="flagsec">'+g.h+'</div><section class="card" style="padding:7px 15px">';
-    g.items.forEach(f=>{ const combo=f.k.indexOf('/')>-1;
-      h+='<div class="frow"><div class="fsvg'+(combo?' combo':'')+'">'+flagSVG(f.k)+'</div><div class="gt"><b>'+f.name+'</b><span>'+f.d+'</span></div>';
-      if(f.anim){ const did='fd'+(demoCount++); h+='<div class="fdemo"><button class="fdemobtn" data-anim="'+f.anim+'" data-did="'+did+'">▶ '+(f.animlbl||'הדגמה')+'</button><div id="'+did+'"></div></div>'; }
+    g.items.forEach(f=>{ const combo=f.k&&f.k.indexOf('/')>-1, svg=f.custom||flagSVG(f.k), snd=f.snd||SND[f.k], rule=f.rule||(f.k?FRULE[f.k]:'');
+      h+='<div class="frow"><div class="fsvg'+(combo?' combo':'')+'">'+svg+'</div><div class="gt"><b>'+f.name+'</b><span>'+f.d+'</span>'+
+         '<div class="chips">'+(rule?'<span class="frule">📖 '+rule+'</span>':'')+(snd?'<span class="snd">🔊 '+snd+'</span>':'')+'</div></div>';
+      if(f.anim){ const did='fd'+(demoCount++); h+='<div class="fdemo"><button class="fdemobtn" data-anim="'+f.anim+'" data-did="'+did+'" data-snd="'+(snd||'')+'">▶ '+(f.animlbl||'הדגמה')+'</button><div id="'+did+'"></div></div>'; }
       h+='</div>'; });
     h+='</section>'; });
   h+='<button class="btn gold" id="bq">✏️ לתרגל את הדגלים</button>'; main.innerHTML=h;
-  main.querySelectorAll('.fdemobtn').forEach(btn=>btn.onclick=function(){ const key=this.dataset.anim, holder=document.getElementById(this.dataset.did);
-    if(!holder.dataset.on){ holder.dataset.on='1'; holder.innerHTML='<div class="fstage"><div class="stage" id="'+this.dataset.did+'_s">'+animSVG(key)+'</div></div>';
+  main.querySelectorAll('.fdemobtn').forEach(btn=>btn.onclick=function(){ const key=this.dataset.anim, snd=this.dataset.snd, holder=document.getElementById(this.dataset.did);
+    if(!holder.dataset.on){ holder.dataset.on='1'; holder.innerHTML='<div class="fstage">'+(snd?'<div class="sndbadge">🔊 '+snd+'</div>':'')+'<div class="stage" id="'+this.dataset.did+'_s">'+animSVG(key)+'</div></div>';
       const wrap=document.getElementById(this.dataset.did+'_s'); applyFrame(wrap,key,0,0); runAnim(wrap,key,this); }
     else{ const wrap=document.getElementById(this.dataset.did+'_s'); runAnim(wrap,key,this); } });
   document.getElementById('bq').onclick=()=>go({name:'quiz',id:m.id}); }
