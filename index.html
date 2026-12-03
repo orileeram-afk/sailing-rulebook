@@ -294,9 +294,15 @@ const ANIM = {
   // P flag: return by dipping back across the line (any point)
   startP:{ dur:6400, solo:true, statics:startLine(), boats:[
     {id:'apP',color:'#6b3fb5',keys:[{t:0,x:118,y:188,deg:42,sail:1},{t:.22,x:165,y:122,deg:42,sail:1},{t:.32,x:168,y:120,deg:132,sail:1},{t:.5,x:150,y:170,deg:150,sail:1},{t:.6,x:150,y:150,deg:42,sail:1},{t:1,x:198,y:50,deg:42,sail:1}]} ]},
-  // I flag: round the end (pin) of the line, then start — close-hauled, never into the wind
-  startI:{ dur:6800, solo:true, statics:startLine(), boats:[
-    {id:'apI',color:'#6b3fb5',keys:[{t:0,x:140,y:188,deg:42,sail:1},{t:.16,x:162,y:122,deg:42,sail:1},{t:.26,x:156,y:120,deg:150,sail:1},{t:.4,x:112,y:136,deg:205,sail:-1},{t:.5,x:82,y:146,deg:235,sail:-1},{t:.58,x:70,y:160,deg:285,sail:-1},{t:.68,x:86,y:172,deg:345,sail:-1},{t:.77,x:100,y:152,deg:-45,sail:-1},{t:1,x:78,y:54,deg:-42,sail:-1}]} ]}
+  // I flag (rule 30.1 "round the ends"): if over early in the last minute, the boat must sail back to the
+  // pre-start side AROUND THE END of the line (outside the pin), then cross the line properly and start.
+  startI:{ dur:7600, solo:true, statics:startLine()+
+    '<path d="M124,190 L142,150 L156,120 C154,128 140,140 112,146 C96,150 84,160 80,170 C77,178 90,185 104,186 L140,186 L150,150 L158,56" fill="none" stroke="#6b3fb5" stroke-width="2" stroke-dasharray="2 5" stroke-linecap="round" opacity=".5"/>'+
+    txt(196,116,'חצתה מוקדם','#6b3fb5',9)+txt(66,190,'מקיפה מבחוץ','#6b3fb5',9), boats:[
+    {id:'apI',color:'#6b3fb5',keys:[
+      {t:0,x:124,y:190,deg:28,sail:1},{t:.13,x:142,y:150,deg:28,sail:1},{t:.24,x:156,y:120,deg:28,sail:1},
+      {t:.33,x:152,y:118,deg:95,sail:.6},{t:.45,x:112,y:146,deg:200,sail:-1},{t:.56,x:80,y:170,deg:245,sail:-1},
+      {t:.67,x:104,y:186,deg:312,sail:-.6},{t:.78,x:140,y:186,deg:60,sail:.6},{t:.88,x:150,y:150,deg:24,sail:1},{t:1,x:158,y:56,deg:24,sail:1}]} ]}
 };
 function lerp(a,b,u){ return a+(b-a)*u; }
 function ease(p){ return p<.5?2*p*p:1-Math.pow(-2*p+2,2)/2; }
