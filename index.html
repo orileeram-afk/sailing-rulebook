@@ -204,9 +204,12 @@ function surfSailor(){ return
 function offWind(d){ var n=((d+180)%360+360)%360-180; return Math.abs(n); }   // 0 = head to wind, 180 = dead downwind
 function trimAngle(d){ return Math.max(0,Math.min(82,(offWind(d)-12)*0.56)); } // how far the boom is eased out
 function clamp1(v){ return v<-1?-1:v>1?1:v; }
-// LEEWARD side is DERIVED from the heading, not hand-set: the wind always blows the sail to the downwind side,
-// so the boom flips by itself when the boat tacks (passes head-to-wind) or gybes (passes dead-downwind).
-function craftSide(deg){ return Math.sin(deg*Math.PI/180)>=0 ? 1 : -1; }
+// LEEWARD side is DERIVED from the heading, not hand-set: wind is from the TOP (windFrom = 0), so
+// relativeWind = wrapTo180(0 - heading) = -heading. relativeWind > 0 (wind from the boat's RIGHT) => the boom
+// opens to the LEFT, which with this SVG frame (bow at -Y, boom at +Y, +rotate moves the clew to port) is a
+// POSITIVE boom rotation. So the signed boom rotation = trimAngle * craftSide, with:
+//   craftSide = sign(relativeWind) = sign(-sin(heading)).  (At head-to-wind trim~0; dead-downwind it flips = a gybe.)
+function craftSide(deg){ return Math.sin(deg*Math.PI/180) > 0 ? -1 : 1; }
 function craftMastY(){ return CRAFT==='surf'?-6:-18; }
 function craftHull(c){ return CRAFT==='surf'?surfHull(c):dinghyHull(c); }
 function renderCraft(kind,x,y,deg,sail,color){ var my=(kind==='surf'?-6:-18), side=craftSide(deg), th=trimAngle(deg)*side,
