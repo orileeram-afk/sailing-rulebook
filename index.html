@@ -200,13 +200,16 @@ function surfSailor(){ return
   '<ellipse cx="-6" cy="5" rx="3.2" ry="4.4" fill="#1f6dd0"/>'+
   '<circle cx="-7" cy="0" r="2.5" fill="#e8b98a"/>'+
   '<line x1="-4" y1="3" x2="6" y2="-3" stroke="#16222b" stroke-width="1.8" stroke-linecap="round"/>'; }
-// physical sail trim: boom eases out with the point of sail (wind is from the TOP; deg 0 = into the wind)
-function offWind(d){ var n=((d+180)%360+360)%360-180; return Math.abs(n); }
-function trimAngle(d){ return Math.max(0,Math.min(82,(offWind(d)-12)*0.56)); }
+// physical sail trim: wind is from the TOP of the scene (deg 0 = bow pointing into the wind).
+function offWind(d){ var n=((d+180)%360+360)%360-180; return Math.abs(n); }   // 0 = head to wind, 180 = dead downwind
+function trimAngle(d){ return Math.max(0,Math.min(82,(offWind(d)-12)*0.56)); } // how far the boom is eased out
 function clamp1(v){ return v<-1?-1:v>1?1:v; }
+// LEEWARD side is DERIVED from the heading, not hand-set: the wind always blows the sail to the downwind side,
+// so the boom flips by itself when the boat tacks (passes head-to-wind) or gybes (passes dead-downwind).
+function craftSide(deg){ return Math.sin(deg*Math.PI/180)>=0 ? 1 : -1; }
 function craftMastY(){ return CRAFT==='surf'?-6:-18; }
 function craftHull(c){ return CRAFT==='surf'?surfHull(c):dinghyHull(c); }
-function renderCraft(kind,x,y,deg,sail,color){ var my=(kind==='surf'?-6:-18), th=trimAngle(deg)*clamp1(sail), side=sail>=0?1:-1,
+function renderCraft(kind,x,y,deg,sail,color){ var my=(kind==='surf'?-6:-18), side=craftSide(deg), th=trimAngle(deg)*side,
   hull=(kind==='surf'?surfHull(color):dinghyHull(color)), sl=sailCloth(kind,sailCamber(kind,deg,sail)), sr=(kind==='surf'?surfSailor():dinghySailor());
   return '<g transform="translate('+x+','+y+') rotate('+deg+')">'+WAKE+hull+'<g transform="translate(0,'+my+') rotate('+th.toFixed(1)+')">'+sl+'</g><g transform="scale('+side+',1)">'+sr+'</g></g>'; }
 function boatEl(id,color){ var kind=CRAFT, my=craftMastY(), sl=(kind==='surf'?surfSail():dinghySail()), sr=(kind==='surf'?surfSailor():dinghySailor());
@@ -315,11 +318,12 @@ function animSVG(key){ const d=ANIM[key]; let b=''; d.boats.forEach(x=>b+=boatEl
 function applyFrame(wrap,key,p,now){ const d=ANIM[key],pe=ease(p),my=craftMastY(),kind=CRAFT;
   d.boats.forEach(b=>{ const s=sampleKeys(b.keys,pe); const g=wrap.querySelector('#'+b.id); if(!g) return;
     g.setAttribute('transform','translate('+s.x.toFixed(1)+','+s.y.toFixed(1)+') rotate('+s.deg.toFixed(1)+')');
-    const off=offWind(s.deg); let th=trimAngle(s.deg)*clamp1(s.sail); const side=s.sail>=0?1:-1;
+    const off=offWind(s.deg); const side=craftSide(s.deg); let th=trimAngle(s.deg)*side;
     let camber=sailCamber(kind,s.deg,s.sail);
-    // the sail luffs (shivers & goes flat) near head-to-wind and mid-manoeuvre, then re-fills on the new tack
-    const luffing = off<14 || Math.abs(clamp1(s.sail))<0.3 || (b.flutter && off<22);
-    if(luffing){ const w=Math.sin((now||0)/38); th+=4.5*w; camber=1.8+1.3*(1+w); }
+    // the sail luffs (shivers & goes flat) near head-to-wind and mid-tack, then re-fills on the new tack.
+    // (Dead-downwind is NOT luffing — the boom just flips to the new side = a gybe.)
+    const luffing = off<15 || Math.abs(clamp1(s.sail))<0.3 || (b.flutter && off<22);
+    if(luffing){ const w=Math.sin((now||0)/38); th+=4.5*w*side; camber=Math.min(camber,2+1.3*(1+w)); }
     const sail=g.querySelector('.sail'); if(sail){ sail.setAttribute('transform','translate(0,'+my+') rotate('+th.toFixed(1)+')'); sail.innerHTML=sailCloth(kind,camber); }
     const sailor=g.querySelector('.sailor'); if(sailor) sailor.setAttribute('transform','scale('+side+',1)'); }); }
 function runAnim(wrap,key,btn){ const dur=ANIM[key].dur||5000,t0=performance.now();
