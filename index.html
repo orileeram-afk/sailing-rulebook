@@ -167,37 +167,44 @@ function dinghyHull(c){ return '<g>'+
   '<rect x="-3.4" y="3" width="6.8" height="13" rx="3" fill="#15303f" opacity=".6"/>'+
   '<rect x="-0.8" y="-7" width="1.6" height="8" rx="0.8" fill="#15303f" opacity=".6"/>'+
   '<line x1="0" y1="24" x2="0" y2="32" stroke="#15303f" stroke-width="1.6" opacity=".5"/></g>'; }
-function dinghyRig(){ return
-  '<path d="M0,-18 L5,-31 Q20,-13 23,9 Q11,-2 0,-18 Z" fill="#f6f9fc" stroke="#33485a" stroke-width="1.2"/>'+
-  '<g stroke="#c3d0da" stroke-width="0.8"><line x1="3" y1="-22" x2="15" y2="-13"/><line x1="1" y1="-15" x2="19" y2="-4"/><line x1="0" y1="-9" x2="22" y2="6"/></g>'+
-  '<line x1="0" y1="-18" x2="5" y2="-31" stroke="#2c3e4c" stroke-width="2"/>'+
-  '<line x1="0" y1="-18" x2="22" y2="9" stroke="#33485a" stroke-width="1.1"/>'+
-  '<circle cx="0" cy="-18" r="1.9" fill="#2c3e4c"/>'+
-  '<line x1="-2" y1="9" x2="-11" y2="4" stroke="#16222b" stroke-width="3.4" stroke-linecap="round"/>'+
-  '<circle cx="-12" cy="3" r="2.6" fill="#e8b98a"/>'+
-  '<line x1="-1" y1="7" x2="9" y2="-5" stroke="#16222b" stroke-width="1.6" stroke-linecap="round"/>'; }
+// sail drawn in BOOM FRAME: mast at (0,0), boom aft along +y, sail billows to +x (leeward). Rotated by trim.
+function dinghySail(){ var BL=30,B=17;
+  return '<path d="M0,0 C'+(B*0.95)+','+(BL*0.18)+' '+B+','+(BL*0.52)+' '+(B*0.5)+','+(BL*0.82)+' L0,'+BL+' C'+(B*0.3)+','+(BL*0.6)+' '+(B*0.3)+','+(BL*0.3)+' 0,0 Z" fill="#eef3f8" stroke="#1f3240" stroke-width="1.4"/>'+
+    '<g stroke="#9fb3c2" stroke-width="0.8"><line x1="1" y1="6" x2="13" y2="8"/><line x1="1.5" y1="14" x2="15.5" y2="15"/><line x1="1" y1="22" x2="11" y2="22"/></g>'+
+    '<line x1="0" y1="0" x2="0" y2="'+BL+'" stroke="#2c3e4c" stroke-width="1.4"/>'+
+    '<circle cx="0" cy="0" r="2" fill="#2c3e4c"/>'; }
+function dinghySailor(){ return
+  '<line x1="-2" y1="10" x2="-11" y2="5" stroke="#16222b" stroke-width="3.4" stroke-linecap="round"/>'+
+  '<circle cx="-12" cy="4" r="2.6" fill="#e8b98a"/>'+
+  '<line x1="-1" y1="8" x2="6" y2="-1" stroke="#16222b" stroke-width="1.6" stroke-linecap="round"/>'; }
 // Windsurfer: narrow board + cambered sail + sailor
 function surfHull(c){ return '<g>'+
   '<path d="M0,-33 C7,-21 8,7 6,24 C5,30 3,33 0,33 C-3,33 -5,30 -6,24 C-8,7 -7,-21 0,-33 Z" fill="#f2f6f9" stroke="#1b3140" stroke-width="1.6"/>'+
   '<path d="M0,-17 C4,-9 4,10 3,19 C2.4,23 1.4,25 0,25 C-1.4,25 -2.4,23 -3,19 C-4,10 -4,-9 0,-17 Z" fill="'+c+'" opacity=".9"/>'+
   '<path d="M0,-33 C4,-26 4,-21 2.5,-19 L-2.5,-19 C-4,-21 -4,-26 0,-33 Z" fill="'+c+'" opacity=".55"/>'+
   '<path d="M0,29 l-2,7 l4,0 Z" fill="#1b3140" opacity=".45"/></g>'; }
-function surfRig(){ return
-  '<path d="M0,-7 L8,-24 Q22,-11 26,9 Q13,2 0,-7 Z" fill="#f4f8fb" stroke="#33485a" stroke-width="1.2"/>'+     // sail (triangle, to leeward +x)
-  '<path d="M6,-7 L10,-15 L15,-6 Q10,-3 6,-7 Z" fill="#cfe2ef" opacity=".7"/>'+                                 // clear window
-  '<g stroke="#c3d0da" stroke-width="0.8"><line x1="4" y1="-15" x2="17" y2="-10"/><line x1="2" y1="-9" x2="21" y2="-2"/><line x1="1" y1="-3" x2="24" y2="7"/></g>'+ // battens
-  '<line x1="0" y1="-7" x2="8" y2="-24" stroke="#2c3e4c" stroke-width="2"/>'+                                   // mast/luff
-  '<path d="M1,-9 Q15,-8 25,8" fill="none" stroke="#33485a" stroke-width="1.1"/>'+                              // wishbone boom
-  '<circle cx="0" cy="-7" r="1.9" fill="#2c3e4c"/>'+                                                            // mast foot
-  '<line x1="-5" y1="1" x2="3" y2="-8" stroke="#16222b" stroke-width="2" stroke-linecap="round"/>'+            // arm
-  '<line x1="-5" y1="1" x2="12" y2="-2" stroke="#16222b" stroke-width="1.6" stroke-linecap="round"/>'+          // arm to boom
-  '<ellipse cx="-7" cy="4" rx="3.3" ry="4.6" fill="#1f6dd0"/>'+                                                 // torso (windward)
-  '<circle cx="-8" cy="-1" r="2.6" fill="#e8b98a"/>'; }                                                         // head
+function surfSail(){ var BL=28,B=17;
+  return '<path d="M0,0 C'+(B*0.95)+','+(BL*0.18)+' '+B+','+(BL*0.5)+' '+(B*0.55)+','+(BL*0.8)+' L0,'+BL+' C'+(B*0.3)+','+(BL*0.58)+' '+(B*0.3)+','+(BL*0.3)+' 0,0 Z" fill="#f2f6fa" stroke="#1f3240" stroke-width="1.3"/>'+
+    '<path d="M2,4 L8,6 L6,13 Q3,10 2,4 Z" fill="#cfe2ef" opacity=".7"/>'+
+    '<g stroke="#9fb3c2" stroke-width="0.8"><line x1="1" y1="6" x2="13" y2="8"/><line x1="1.5" y1="13" x2="15" y2="14"/><line x1="1" y1="20" x2="11" y2="21"/></g>'+
+    '<line x1="0" y1="0" x2="0" y2="'+BL+'" stroke="#2c3e4c" stroke-width="1.3"/>'+
+    '<circle cx="0" cy="0" r="1.9" fill="#2c3e4c"/>'; }
+function surfSailor(){ return
+  '<ellipse cx="-6" cy="5" rx="3.2" ry="4.4" fill="#1f6dd0"/>'+
+  '<circle cx="-7" cy="0" r="2.5" fill="#e8b98a"/>'+
+  '<line x1="-4" y1="3" x2="6" y2="-3" stroke="#16222b" stroke-width="1.8" stroke-linecap="round"/>'; }
+// physical sail trim: boom eases out with the point of sail (wind is from the TOP; deg 0 = into the wind)
+function offWind(d){ var n=((d+180)%360+360)%360-180; return Math.abs(n); }
+function trimAngle(d){ return Math.max(0,Math.min(82,(offWind(d)-12)*0.56)); }
+function clamp1(v){ return v<-1?-1:v>1?1:v; }
+function craftMastY(){ return CRAFT==='surf'?-6:-18; }
 function craftHull(c){ return CRAFT==='surf'?surfHull(c):dinghyHull(c); }
-function craftRig(){ return CRAFT==='surf'?surfRig():dinghyRig(); }
-function boatEl(id,color){ return '<g id="'+id+'">'+WAKE+craftHull(color)+'<g class="rig">'+craftRig()+'</g></g>'; }
-function placeBoat(x,y,deg,sail,color){
-  return '<g transform="translate('+x+','+y+') rotate('+deg+')">'+WAKE+craftHull(color)+'<g transform="scale('+sail+',1)">'+craftRig()+'</g></g>'; }
+function renderCraft(kind,x,y,deg,sail,color){ var my=(kind==='surf'?-6:-18), th=trimAngle(deg)*clamp1(sail), side=sail>=0?1:-1,
+  hull=(kind==='surf'?surfHull(color):dinghyHull(color)), sl=(kind==='surf'?surfSail():dinghySail()), sr=(kind==='surf'?surfSailor():dinghySailor());
+  return '<g transform="translate('+x+','+y+') rotate('+deg+')">'+WAKE+hull+'<g transform="translate(0,'+my+') rotate('+th.toFixed(1)+')">'+sl+'</g><g transform="scale('+side+',1)">'+sr+'</g></g>'; }
+function boatEl(id,color){ var kind=CRAFT, my=craftMastY(), sl=(kind==='surf'?surfSail():dinghySail()), sr=(kind==='surf'?surfSailor():dinghySailor());
+  return '<g id="'+id+'">'+WAKE+craftHull(color)+'<g class="sail" transform="translate(0,'+my+')">'+sl+'</g><g class="sailor">'+sr+'</g></g>'; }
+function placeBoat(x,y,deg,sail,color){ return renderCraft(CRAFT,x,y,deg,sail,color); }
 // extra Olympic-class illustrations (schematic)
 function skiff49(x,y,deg,c){ return '<g transform="translate('+x+','+y+') rotate('+deg+')">'+WAKE+
   '<path d="M0,-30 C5,-16 6,10 4,22 Q4,27 0,28 Q-4,27 -4,22 C-6,10 -5,-16 0,-30 Z" fill="'+c+'" stroke="#10303f" stroke-width="1.7"/>'+
@@ -292,12 +299,13 @@ function sampleKeys(k,p){ if(p<=k[0].t) return k[0];
   for(let i=1;i<k.length;i++){ if(p<=k[i].t){ const a=k[i-1],b=k[i],u=(p-a.t)/(b.t-a.t);
     return {x:lerp(a.x,b.x,u),y:lerp(a.y,b.y,u),deg:lerp(a.deg,b.deg,u),sail:lerp(a.sail,b.sail,u)}; } } return k[k.length-1]; }
 function animSVG(key){ const d=ANIM[key]; let b=''; d.boats.forEach(x=>b+=boatEl(x.id,x.color)); return svgWrap((d.statics||'')+b); }
-function applyFrame(wrap,key,p,now){ const d=ANIM[key],pe=ease(p);
+function applyFrame(wrap,key,p,now){ const d=ANIM[key],pe=ease(p),my=craftMastY();
   d.boats.forEach(b=>{ const s=sampleKeys(b.keys,pe); const g=wrap.querySelector('#'+b.id); if(!g) return;
     g.setAttribute('transform','translate('+s.x.toFixed(1)+','+s.y.toFixed(1)+') rotate('+s.deg.toFixed(1)+')');
-    let sail=s.sail;
-    if(b.flutter && Math.abs(((s.deg+540)%360)-180)>160){ sail=0.05+0.14*Math.sin((now||0)/40); } // luffing near head-to-wind
-    const rig=g.querySelector('.rig'); if(rig) rig.setAttribute('transform','scale('+sail.toFixed(3)+',1)'); }); }
+    let th=trimAngle(s.deg)*clamp1(s.sail); const side=s.sail>=0?1:-1;
+    if(b.flutter && offWind(s.deg)<16){ th+=6*Math.sin((now||0)/45); } // sail luffs near head-to-wind
+    const sail=g.querySelector('.sail'); if(sail) sail.setAttribute('transform','translate(0,'+my+') rotate('+th.toFixed(1)+')');
+    const sailor=g.querySelector('.sailor'); if(sailor) sailor.setAttribute('transform','scale('+side+',1)'); }); }
 function runAnim(wrap,key,btn){ const dur=ANIM[key].dur||5000,t0=performance.now();
   btn.disabled=true; btn.textContent='▶ מנגן…';
   (function fr(now){ let p=Math.min(1,(now-t0)/dur); applyFrame(wrap,key,p,now);
@@ -329,8 +337,8 @@ const DIAG = {
     pinFlag(150,150)+rcBoat(250,150)+'<line x1="155" y1="150" x2="236" y2="150" stroke="#0a2540" stroke-width="2.2" stroke-dasharray="6 5" opacity=".8"/>'+txt(198,168,'זינוק','#0a2540',10)+
     finFlag(250,182)+txt(275,180,'גמר','#0a2540',9.5)) },
   olympic1(){ return svgWrap(
-    '<g transform="translate(64,112) rotate(-32)">'+WAKE+dinghyHull(C_ROW)+'<g transform="scale(-1,1)">'+dinghyRig()+'</g></g>'+txt(64,162,'ILCA','#0a2540',11)+
-    '<g transform="translate(156,120) rotate(26)">'+WAKE+surfHull(C_THIRD)+surfRig()+'</g>'+txt(156,166,'iQFOiL','#0a2540',10.5)+
+    renderCraft('boat',64,112,-32,-1,C_ROW)+txt(64,162,'ILCA','#0a2540',11)+
+    renderCraft('surf',156,120,26,1,C_THIRD)+txt(156,166,'iQFOiL','#0a2540',10.5)+
     kiteRig(244,132,'#dc5636')+txt(244,166,'Formula Kite','#0a2540',10)); },
   olympic2(){ return svgWrap(skiff49(92,114,-30,C_GIVE)+txt(92,166,'49er (סקיף)','#0a2540',10.5)+nacra(212,118,28,C_THIRD)+txt(212,166,'Nacra 17 (קטמרן)','#0a2540',10)); }
 };
@@ -382,10 +390,23 @@ const FRULE={P:'חוק 26 (אות הכנה)',I:'חוק 30.1',Z:'חוק 30.2',U:'
   AP:'אותות תחרות (דחייה)','AP/A':'אותות תחרות','AP/H':'אותות תחרות','AP/num1':'אותות תחרות',
   N:'חוק 32 (ביטול)','N/A':'חוק 32','N/H':'חוק 32',
   X:'חוק 29.1',sub1:'חוק 29.2',S:'חוק 32.2',C:'חוק 33',Y:'חוק 40',orange:'אותות תחרות',blue:'אותות תחרות'};
-function classFlag(label,bg,fg){ const sh='sh'+(FID++),fs=label.length>4?16:23;
+function classFlag(label,bg,fg){ const sh='sh'+(FID++);
+  // split long labels into up to two lines so the whole class name fits on the flag
+  let lines=[label];
+  if(label.length>7 && label.indexOf(' ')>0){ const w=label.split(' ');
+    let a=[],b=[],half=Math.ceil(label.length/2),acc=0;
+    w.forEach(t=>{ if(acc<half||a.length===0){a.push(t);acc+=t.length+1;}else b.push(t); });
+    lines=[a.join(' '),b.join(' ')]; }
+  const longest=Math.max.apply(null,lines.map(s=>s.length));
+  const fs=longest<=4?24:longest<=6?18:longest<=9?14:11;
+  const bidi=' style="unicode-bidi:plaintext"';
+  const tspans=lines.length===1
+    ? '<text x="60" y="50" font-size="'+fs+'" font-weight="900" text-anchor="middle" fill="'+fg+'"'+bidi+'>'+label+'</text>'
+    : '<text x="60" y="36" font-size="'+fs+'" font-weight="900" text-anchor="middle" fill="'+fg+'"'+bidi+'>'+lines[0]+'</text>'+
+      '<text x="60" y="36" dy="'+(fs+3)+'" font-size="'+fs+'" font-weight="900" text-anchor="middle" fill="'+fg+'"'+bidi+'>'+lines[1]+'</text>';
   return '<svg viewBox="0 0 124 84" xmlns="http://www.w3.org/2000/svg">'+sheenDef(sh)+
     '<g transform="translate(2,2)"><rect width="120" height="80" fill="'+bg+'"/><rect width="120" height="80" fill="url(#'+sh+')"/>'+
-    '<text x="60" y="48" font-size="'+fs+'" font-weight="900" text-anchor="middle" fill="'+fg+'">'+label+'</text>'+
+    tspans+
     '<rect width="120" height="80" fill="none" stroke="#243744" stroke-width="1.5"/></g></svg>'; }
 
 /* ========= content ========= */
@@ -533,13 +554,38 @@ const MODULES = [
   },
   { id:'flags', title:'דגלים ואותות תחרות', icon:'🏳️', color:'#eaf3fb', bar:'#0f8aa0', blurb:'איך ועדת התחרות מדברת איתנו', isFlags:true,
     flagGroups:[
-      {h:'⛵ דגלי דגם (אות התראה — חוק 26)', items:[
-        {name:'דגל דגם — ILCA (לייזר)', d:'לכל דגם דגל משלו. הנפתו = אות ההתראה, 5 דקות לפני הזינוק, ומזהה איזה דגם מזניקים.', rule:'חוק 26', snd:'אות קולי אחד', custom:classFlag('ILCA','#d12c2c','#fff')},
-        {name:'דגל דגם — iQFOiL', d:'דגל הדגם של גלשני הרוח iQFOiL.', rule:'חוק 26', snd:'אות קולי אחד', custom:classFlag('iQFOiL','#0e6ba8','#fff')},
-        {name:'דגל דגם — 470', d:'דגל הדגם של ה-470.', rule:'חוק 26', snd:'אות קולי אחד', custom:classFlag('470','#1b4fd6','#fff')},
-        {name:'דגל דגם — 49er', d:'דגל הדגם של ה-49er.', rule:'חוק 26', snd:'אות קולי אחד', custom:classFlag('49er','#111','#f4c20d')},
-        {name:'דגל דגם — אופטימיסט', d:'דגל הדגם של האופטימיסט.', rule:'חוק 26', snd:'אות קולי אחד', custom:classFlag('OPTI','#2a9152','#fff')},
-        {name:'דגל דגם — Formula Kite', d:'דגל הדגם של גלשני העפיפון.', rule:'חוק 26', snd:'אות קולי אחד', custom:classFlag('KITE','#8b5cf6','#fff')}
+      {h:'🏄 דגלי דגם — iQFOiL (אות התראה — חוק 26)', items:[
+        {name:'דגל דגם — iQFOiL 9', d:'הנפת דגל הדגם = אות ההתראה (5 דקות לזינוק) ומזהה איזה דגם מזניקים. iQFOiL 9 — מפרש 9 מ"ר (בוגרים).', rule:'חוק 26', snd:'אות קולי אחד', custom:classFlag('iQFOiL 9','#0e6ba8','#fff')},
+        {name:'דגל דגם — iQFOiL 9 · צי II', d:'אותו דגם (iQFOiL 9), צי מספר 2 — חלוקה לצי נוסף כשיש הרבה מתחרים.', rule:'חוק 26', snd:'אות קולי אחד', custom:classFlag('iQF 9 II','#0b4f7d','#fff')},
+        {name:'דגל דגם — נוער iQFOiL 8', d:'iQFOiL 8 — מפרש 8 מ"ר, קטגוריית נוער.', rule:'חוק 26', snd:'אות קולי אחד', custom:classFlag('iQF 8','#1486c9','#fff')},
+        {name:'דגל דגם — נוער iQFOiL 8 · צי II', d:'iQFOiL 8 נוער, צי מספר 2.', rule:'חוק 26', snd:'אות קולי אחד', custom:classFlag('iQF 8 II','#0f6498','#fff')},
+        {name:'דגל דגם — iQFOiL 7', d:'iQFOiL 7 — מפרש 7 מ"ר (צעירים).', rule:'חוק 26', snd:'אות קולי אחד', custom:classFlag('iQF 7','#3aa0d8','#fff')},
+        {name:'דגל דגם — iQFOiL 7 · צי II', d:'iQFOiL 7, צי מספר 2.', rule:'חוק 26', snd:'אות קולי אחד', custom:classFlag('iQF 7 II','#2a84b8','#fff')},
+        {name:'דגל דגם — אולימפי iQFOiL', d:'דגם ה-iQFOiL האולימפי (הקטגוריה הבכירה).', rule:'חוק 26', snd:'אות קולי אחד', custom:classFlag('iQF אולימפי','#063a5c','#fff')},
+        {name:'דגל דגם — אולימפי iQFOiL · צי II', d:'דגם ה-iQFOiL האולימפי, צי מספר 2.', rule:'חוק 26', snd:'אות קולי אחד', custom:classFlag('אולימפי II','#042a43','#fff')}
+      ]},
+      {h:'🏄 דגלי דגם — BIC Techno (לפי שטח המפרש)', items:[
+        {name:'דגל דגם — BIC 4.0', d:'גלשן BIC Techno, מפרש 4.0 מ"ר (הקטן ביותר).', rule:'חוק 26', snd:'אות קולי אחד', custom:classFlag('BIC 4.0','#f4c20d','#1b2a33')},
+        {name:'דגל דגם — BIC 5.0', d:'גלשן BIC Techno, מפרש 5.0 מ"ר.', rule:'חוק 26', snd:'אות קולי אחד', custom:classFlag('BIC 5.0','#c0208f','#fff')},
+        {name:'דגל דגם — BIC 6.8', d:'גלשן BIC Techno, מפרש 6.8 מ"ר.', rule:'חוק 26', snd:'אות קולי אחד', custom:classFlag('BIC 6.8','#2a9152','#fff')},
+        {name:'דגל דגם — BIC 7.8', d:'גלשן BIC Techno, מפרש 7.8 מ"ר (הגדול ביותר).', rule:'חוק 26', snd:'אות קולי אחד', custom:classFlag('BIC 7.8','#0f8aa0','#fff')}
+      ]},
+      {h:'⛵ דגלי דגם — לייזר / ILCA', items:[
+        {name:'דגל דגם — לייזר 4.7 (ILCA 4)', d:'מפרשית ILCA עם מפרש 4.7 מ"ר (הקטן) — צעירים.', rule:'חוק 26', snd:'אות קולי אחד', custom:classFlag('לייזר 4.7','#e07a1f','#fff')},
+        {name:'דגל דגם — לייזר רדיאל (ILCA 6)', d:'מפרשית ILCA עם מפרש רדיאל 5.76 מ"ר.', rule:'חוק 26', snd:'אות קולי אחד', custom:classFlag('לייזר רדיאל','#d12c2c','#fff')},
+        {name:'דגל דגם — לייזר סטנדרט (ILCA 7)', d:'מפרשית ILCA עם מפרש סטנדרט 7 מ"ר (הדגם האולימפי).', rule:'חוק 26', snd:'אות קולי אחד', custom:classFlag('לייזר סטנדרט','#a31515','#fff')}
+      ]},
+      {h:'⛵ דגלי דגם — אופטימיסט', items:[
+        {name:'דגל דגם — אופטימיסט משה"ח', d:'אופטימיסט, קבוצת משרד החינוך (מתחילים).', rule:'חוק 26', snd:'אות קולי אחד', custom:classFlag('אופטי משה"ח','#1b4fd6','#fff')},
+        {name:'דגל דגם — אופטימיסט ירוק', d:'אופטימיסט, "צי ירוק" — רמת ביניים.', rule:'חוק 26', snd:'אות קולי אחד', custom:classFlag('אופטי ירוק','#2a9152','#fff')},
+        {name:'דגל דגם — אופטימיסט בינ"ל', d:'אופטימיסט בינלאומי — הרמה התחרותית.', rule:'חוק 26', snd:'אות קולי אחד', custom:classFlag('אופטי בינ"ל','#0a2540','#fff')}
+      ]},
+      {h:'⛵ דגלי דגם — שאר הדגמים', items:[
+        {name:'דגל דגם — 470', d:'מפרשית 470 (זוגית, מעורבת) — דגם אולימפי.', rule:'חוק 26', snd:'אות קולי אחד', custom:classFlag('470','#1b4fd6','#fff')},
+        {name:'דגל דגם — 49er', d:'סקיף 49er (זוגי, מהיר).', rule:'חוק 26', snd:'אות קולי אחד', custom:classFlag('49er','#111','#f4c20d')},
+        {name:'דגל דגם — RS Feva', d:'מפרשית RS Feva (זוגית, לצעירים).', rule:'חוק 26', snd:'אות קולי אחד', custom:classFlag('RS Feva','#e0481f','#fff')},
+        {name:'דגל דגם — קייט', d:'גלשן עפיפון (קייט).', rule:'חוק 26', snd:'אות קולי אחד', custom:classFlag('קייט','#8b5cf6','#fff')},
+        {name:'דגל דגם — קייט אולימפי', d:'Formula Kite — דגם העפיפון האולימפי.', rule:'חוק 26', snd:'אות קולי אחד', custom:classFlag('קייט אולימפי','#6d28d9','#fff')}
       ]},
       {h:'🚦 דגלי זינוק', items:[
         {k:'P', name:'דגל P — אות היכון', d:'דקה אחת לפני הזינוק: להתכונן! חצית מוקדם? חוזרים ע"י חצייה חזרה מתחת לקו.', anim:'startP', animlbl:'הדגמת חזרה (דגל P)'},
